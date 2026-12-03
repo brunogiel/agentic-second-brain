@@ -113,6 +113,22 @@ El log es CONDICIONAL. Append a `skills/panel/runs/YYYY-MM-DD.json` SOLO si hay 
 }
 ```
 
+## Skills invitadas (revisores que aplican una skill)
+
+Una lente opina desde un ángulo. Una **skill invitada** aplica las reglas escritas de una skill que también se usa sola, y devuelve su propio formato. El reviewer no copia el criterio: lee el `SKILL.md` de la skill y lo aplica. Así hay una sola fuente y no se separan dos versiones.
+
+No van por default. Cualquier panel invita una cuando el artefacto la pide, y la invitada **reemplaza a la lente que se le superpone**:
+
+| Skill invitada | Cuándo la invita un panel | Qué devuelve (≤250 palabras) | Reemplaza a |
+|---|---|---|---|
+| `anti-slop-grenade` | La pieza va a alguien que no estuvo en la charla y tiene forma (deck, reporte, página, doc) | Veredicto de forma + los 3 hallazgos más importantes con cita | El Outsider |
+| `anti-slop` | Hay texto largo que sale con tu firma | Los cambios con cita; solo marcá, sin reescribir la pieza | El Editor |
+| `verificar` | La pieza trae números, fechas, montos o citas | ✅ / ⚠ / ❌ por claim, con su fuente | (ninguna) |
+
+Adentro de un panel, `verificar` corre en profundidad liviano: el subagente chequea los claims él solo, porque un subagente no lanza otros.
+
+Las tres juntas, más Marie Kondo y Jobs si es una presentación, son el preset **`/brain-lastcheck`**: el último check antes de mandar una pieza terminada.
+
 ## Template de reviewer (subagente)
 Prompt autocontenido. El subagente NO ve la conversación; pasale todo lo que necesita.
 ```
