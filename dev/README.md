@@ -14,6 +14,11 @@ repo para que las lea todo el mundo, humanos y agentes.
 | [`WORKFLOW.md`](WORKFLOW.md) | La doctrina. Git, el integration branch y sus 5 reglas, branch vs worktree, debugging, definition of done. **Leé esto primero:** los comandos son los pasos de este flujo |
 | [`commands/`](commands/) | Ocho comandos, uno por paso del ciclo |
 | [`skills/construir/`](skills/construir/SKILL.md) | El orquestador: encadena todo el ciclo en una sola invocación |
+| [`skills/sprint/`](skills/sprint/SKILL.md) | Varios specs aprobados en paralelo: una sesión con worktree por frente, tablero, integración y registro |
+| [`skills/auditar-spec/`](skills/auditar-spec/SKILL.md) | Un agente que no escribió el spec le busca agujeros antes del build |
+| [`skills/preflight/`](skills/preflight/SKILL.md) | Gate previo al build: entorno, credenciales (solo nombres), baseline verde y presupuesto de intentos |
+| [`skills/aceptar/`](skills/aceptar/SKILL.md) | Aceptación del preview con vos como gate: notas, triage, fixes y cierre en "conforme" |
+| [`skills/retro/`](skills/retro/SKILL.md) | Retrospectiva de una corrida: qué falló, qué regla faltó, propuestas para el skill |
 | [`rules/`](rules/) | Reglas de código que se copian al repo y se commitean |
 
 ## Los ocho comandos
@@ -41,7 +46,26 @@ El ciclo típico de un día con tres tareas:
 /dev-limpiar      (al cierre)
 ```
 
-O `/dev-construir` una vez, que hace todo eso solo y te devuelve el link.
+O `construir` una vez, que hace todo eso solo y te devuelve el link.
+
+## El ciclo con skills
+
+`construir` encadena, en este orden, las piezas de arriba:
+
+```
+/brain-spec  →  auditar-spec  →  preflight  →  build ↔ verify  →  review
+             →  aceptar (preview, hasta "conforme")  →  envío  →  limpieza  →  retro
+```
+
+- **`auditar-spec`** y **`preflight`** son los dos gates antes de tocar código: uno mira el
+  contrato, el otro mira el entorno.
+- **`aceptar`** va después del preview y antes del merge, en las rutas con preview.
+- **`retro`** cierra la corrida y deja propuestas para mejorar el ciclo. Solo propone.
+- **`sprint`** es `construir` en paralelo: toma varios specs aprobados y lanza un `construir` por
+  frente, cada uno en su sesión y su worktree.
+
+Todos dejan sus artefactos de proceso en `.construir/` (log, auditoría, feedback, tablero del
+sprint). Es una carpeta que no se commitea: agregala a `.git/info/exclude`.
 
 ## Las reglas
 

@@ -53,6 +53,8 @@ PAIRS = {
     "brain-spec": "spec",
     "brain-transcribe": "transcribir",
     "brain-tidy": "ordenar",
+    # brain-lastcheck: el preset (last-check) viaja con el cuerpo de grenade adentro, para ser autocontenido.
+    "brain-lastcheck": ["last-check", "anti-slop-grenade"],
 }
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

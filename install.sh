@@ -37,7 +37,7 @@ MODULO_DEV=0
 for arg in "$@"; do [ "$arg" = "--dev" ] && MODULO_DEV=1; done
 DEV_COMMANDS=("dev-branch" "dev-listo" "dev-integrar" "dev-mergear" "dev-subir" "dev-limpiar" "dev-guardar" "dev-sync")
 
-SKILLS_USO=("redactar" "anti-slop" "crear-skill" "evaluar-skill" "auditar-sistema" "triage" "ppt-builder" "panel" "council" "prompt-optimizer" "documenta" "simple" "verificar" "publicar" "repaso-visual" "spec" "transcribir" "ordenar" "messirve" "declutter" "dreaming" "decisiones")  # kit/skills
+SKILLS_USO=("redactar" "anti-slop" "crear-skill" "evaluar-skill" "auditar-sistema" "triage" "ppt-builder" "panel" "council" "prompt-optimizer" "documenta" "simple" "verificar" "publicar" "repaso-visual" "spec" "transcribir" "ordenar" "messirve" "declutter" "dreaming" "decisiones" "anti-slop-grenade" "last-check")  # kit/skills
 
 # --- el brain que se scaffoldea (desde kit/brain/) ---
 ROOT_FILES=("CLAUDE.md" "ESTADO.md" "AGENTS.md")
@@ -97,7 +97,7 @@ fetch "CHANGELOG.md" "coach/CHANGELOG.md"
 # que en Cowork se vean /brain-coach. Clave: Cowork muestra el comando por su NOMBRE DE ARCHIVO, no por
 # el namespace del plugin — un archivo pelado se vería /coach (genérico). Por eso van prefijados en el repo.
 CONSERJE="brain"                                                                                              # commands/brain.md → /brain
-TOOLKIT=("brain-coach" "brain-slop" "brain-write" "brain-panel" "brain-council" "brain-prompt" "brain-deck" "brain-audit" "brain-doc" "brain-simple" "brain-lesson" "brain-triage" "brain-verify" "brain-ship" "brain-newskill" "brain-evalskill" "brain-spec" "brain-transcribe" "brain-tidy" "brain-messirve" "brain-declutter" "brain-dreaming" "brain-decide")   # commands/brain-<x>.md → /brain-<x>
+TOOLKIT=("brain-coach" "brain-slop" "brain-write" "brain-panel" "brain-council" "brain-prompt" "brain-deck" "brain-audit" "brain-doc" "brain-simple" "brain-lesson" "brain-triage" "brain-verify" "brain-ship" "brain-newskill" "brain-evalskill" "brain-spec" "brain-transcribe" "brain-tidy" "brain-messirve" "brain-declutter" "brain-dreaming" "brain-decide" "brain-lastcheck")   # commands/brain-<x>.md → /brain-<x>
 fetch "commands/${CONSERJE}.md" "commands/${CONSERJE}.md"
 for c in "${TOOLKIT[@]}"; do fetch "commands/${c}.md" "commands/${c}.md"; done
 
@@ -106,6 +106,7 @@ if [ "$MODULO_DEV" = "1" ]; then
   fetch "dev/README.md" "dev/README.md"
   fetch "dev/WORKFLOW.md" "dev/WORKFLOW.md"
   fetch "dev/skills/construir/SKILL.md" "dev/skills/construir/SKILL.md"
+  for s in sprint auditar-spec preflight aceptar retro; do fetch "dev/skills/${s}/SKILL.md" "dev/skills/${s}/SKILL.md"; done
   for c in "${DEV_COMMANDS[@]}"; do fetch "dev/commands/${c}.md" "dev/commands/${c}.md"; done
 fi
 
@@ -150,7 +151,7 @@ if [ "$MODULO_DEV" = "1" ]; then
   for c in "${DEV_COMMANDS[@]}"; do cp "${TMP}/dev/commands/${c}.md" "${COMMANDS_DIR}/${c}.md"; done
   mkdir -p "${COACH_DIR}/dev"
   cp -R "${TMP}/dev/." "${COACH_DIR}/dev/"
-  echo "  \u2713 modulo dev instalado (8 comandos /dev-* + construir + reglas de codigo)"
+  echo "  \u2713 modulo dev instalado (8 comandos /dev-* + construir + sprint, auditar-spec, preflight, aceptar y retro + reglas de codigo)"
 fi     # /brain-<x>
 echo "  ✓ método instalado global (motor + kit de ${#SKILLS_USO[@]} skills) en ~/.claude/skills/"
 echo "  ✓ comandos instalados en ~/.claude/commands/ (toolkit /brain-* completo)"

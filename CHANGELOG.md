@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.8.0 (2026-12-03)
+
+- **`/brain-lastcheck`: el último check antes de mandar.** Una pieza terminada (deck, reporte,
+  página, doc) pasa por tres revisores a la vez, en paralelo: `anti-slop-grenade` mira si la
+  forma sirve a quien la lee, `/brain-slop` mira las frases y `/brain-verify` chequea números,
+  fechas y citas. Nadie escribe sobre el original: la bajada va a `/brain-decide`, una tarjeta
+  por cambio. Si la forma está mal, suma la tarjeta «Rearmar como {forma}».
+- **Skill nueva `anti-slop-grenade`.** Revisa la forma antes que las frases: si la primera
+  pantalla se sostiene sola, si se puede reenviar sin explicarla y si un deck debería ser una
+  página. Tiene un modo rearmar.
+- **`/brain-panel` invita skills enteras.** Además de lentes, un panel puede sumar un revisor
+  que aplica una skill del kit tal cual (grenade, anti-slop, verify) y devuelve su propio
+  formato.
+- **Módulo dev: el ciclo completo con skills** (`./install.sh --dev`):
+  - `sprint` construye varios specs aprobados en paralelo, un frente por worktree, con tablero
+    de estado, integración y subida.
+  - `auditar-spec` revisa un spec antes de construir: huecos, requisitos que no se pueden
+    probar y contradicciones.
+  - `preflight` chequea antes del build que el entorno tenga todo (worktree, variables por
+    nombre, CLIs, baseline verde) y devuelve PASS / PARK / STOP.
+  - `aceptar` cierra el trabajo contra los requisitos del spec, uno por uno, con evidencia.
+  - `retro` lee una corrida terminada y propone mejoras al skill, sin editarlo.
+  - `construir` los llama en su lugar del ciclo y suma un tope de 3 intentos por frente.
+
 ## 3.7.0 (2026-11-05)
 
 - **`/brain-deck` arma videos.** Con `MEDIO: video`, el Asset final es un mp4 animado con voz:
