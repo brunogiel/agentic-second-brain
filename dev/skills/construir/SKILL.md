@@ -9,7 +9,8 @@ description: >
   dependencias. Usalo con "construí esto y subilo", "hacé todo el ciclo", "llevalo a producción",
   "dejámelo en un preview", "ejecutá este plan", "dejalo listo para el lunes". NO lo uses para un
   fix de una línea que hacés a mano en diez segundos, ni para decidir entre opciones (eso es
-  `council`), ni para limpiar texto (eso es `anti-slop`).
+  `council`), ni para limpiar texto (eso es `anti-slop`). Para varios specs a la vez, en paralelo,
+  usá `sprint`.
 ---
 
 # construir — el ciclo entero en una invocación
@@ -28,7 +29,12 @@ herramienta correcta y deja el log de la corrida. El trabajo real vive en las pi
   responde y devuelve requisitos numerados. Si el repo usa otro sistema de specs, ese manda.
 - **Verificación:** el verificador de código para lo que corre; el skill `verificar` del kit para
   lo que sale a terceros.
+- **Antes del build:** `auditar-spec` (un agente que no escribió el spec le busca agujeros) y
+  `preflight` (¿el entorno aguanta el trabajo?).
 - **Review:** code review en **subagentes paralelos**, siempre.
+- **Aceptación:** `aceptar`, donde el usuario prueba el preview y cierra con "conforme".
+- **Después:** `retro` sobre el log de la corrida. Varios specs en paralelo: `sprint`, que corre
+  un `construir` por frente.
 - **Escalada:** `council` para un juicio complejo, `panel` para una decisión de artefacto.
 
 ## Por qué existe
@@ -96,13 +102,28 @@ duro.
 2. **Setup** [DET]: si no estás en un worktree aislado, corré `/dev-branch`. Un worktree por frente.
 3. **Spec** [LATENT]: sacá el spec con requisitos numerados. **No pases al build sin ellos:** el
    review del paso 6 los recorre uno por uno. Si ingeriste un plan, este paso ya está hecho.
+3b. **Auditoría del spec** [LATENT]: `auditar-spec` sobre el spec y el código, con un agente que no
+   vio cómo se escribió. Devuelve un resumen de una página y un veredicto; el usuario lo aprueba
+   antes del build. Se salta con un spec `express` o un fix chico, y se declara como supuesto.
+3c. **Preflight** [DET]: `preflight` antes de tocar código. PARK: el frente se estaciona y se le
+   pide al usuario lo que falta, por nombre. STOP (entorno roto): frená y avisá. Declara por frente
+   `max_intentos` (default 3): el tope del loop del paso 5. Ningún build arranca sin PASS.
 4. **Build** [FANOUT]: los frentes con archivos disjuntos corren en paralelo como subagentes, cada
    uno commiteando solo lo suyo. Es la regla 1 del integration: un solo dueño por working tree.
 5. **Verify** [FANOUT]: por frente, con el verificador que corresponda. Si el plan trae criterios
    de aceptación, usá esos.
+   Build y verify forman un loop con **tope de 3 intentos por frente**: el primero reintenta con
+   el `Rn` fallido como entrada, el segundo **cambia de estrategia** (no el mismo enfoque con otro
+   parche), el tercero fallido es blocker duro y escala. El verify corre en un subagente que no vio
+   el build, y nunca se compra bajando la vara: prohibido borrar o debilitar tests para que pase.
 6. **Review** [FANOUT]: code review en subagentes paralelos, **recorriendo los requisitos uno por
    uno**, y cada hallazgo nombra cuál falla. **Aplicá los patches.** Si algo pinta riesgoso,
    mandá un subagente dedicado a re-revisar ese punto.
+6b. **Aceptación** [LATENT]: `aceptar` sobre el preview que deja el paso 7 (`/dev-integrar`), antes
+   de cualquier merge, solo en las rutas `pr`, `staged` y `batch`. En `prod` chico se salta y se
+   declara. Los `bug` entran al loop de build con
+   el tope de `max_intentos` (el segundo intento cambia de estrategia, el tercero fallido es
+   blocker duro). El envío final no sigue hasta que el usuario dice "conforme".
 7. **Envío** [DET]: juntá los frentes y entregá según la ruta.
    - `batch` → `/dev-listo` por branch, quedan esperando a `/dev-integrar`.
    - `pr` → `/dev-integrar` → un PR → preview → link.
@@ -126,7 +147,13 @@ duro.
    > quedó hecho y el branch remoto **no** se borró. No leas ese error como "falló el merge":
    > confirmá el estado del PR y borrá el remoto a mano.
 
-10. **Log** [DET]: escribí el log de la corrida.
+10. **Log** [DET]: escribí el log de la corrida en `.construir/last_run.json` (y una línea en
+    `.construir/runs.jsonl`): objetivo, ruta, `variante` (`"sprint"` si lo lanzó sprint), frentes con `intentos`,
+    `estrategias_probadas` y `medicion`,
+    `preflight`, `auditoria_spec`, `aceptacion`, `escaladas` y `retro`. Los artefactos de proceso
+    (`.construir/`: log, auditoría, feedback) no se commitean: agregalos a `.git/info/exclude`.
+11. **Retro** [LATENT]: `retro` sobre el log y el feedback. Solo propone: nunca edita este
+    skill. Si no corre, el handoff lo dice («retro: pendiente, porque <motivo>»).
 
 ## Escalera de autonomía
 
@@ -138,6 +165,8 @@ Decidí solo lo obvio, escalá lo difícil, y **avisá siempre qué invocaste**.
 | Verificar código | el verificador | juicio muy complejo → `council`, avisando |
 | Verificar algo que sale a terceros | `verificar` | idem `council` si se complica |
 | Decisión de artefacto | si es obvia | `panel`, avisando |
+| Veredicto de `auditar-spec` | `APROBABLE`: seguís | `BLOQUEADO` o `CON_OBSERVACIONES`: el usuario decide antes del build |
+| Aceptación del preview | nunca: es del usuario | cierra solo con "conforme" |
 | Bloqueante humano | `presente`: **frená** y pedí destrabar · `desatendido`: parkealo y seguí | siempre lo listás al final |
 | Limpieza post-merge | **disparás solo**, sin preguntar | lo ambiguo, consultás |
 
@@ -168,7 +197,8 @@ Un solo handoff al cerrar:
 ## Success metrics
 
 - Cero pasos de hand-holding entre "arrancá" y el handoff, salvo blocker duro o bloqueante humano.
-- Ningún build arranca sin requisitos numerados.
+- Ningún build arranca sin requisitos numerados ni sin preflight en PASS (o el frente parkeado y declarado).
+- Ninguna corrida cierra sin retro, o sin decir por qué quedó pendiente.
 - Toda escalada queda avisada: nunca una decisión de peso tomada en silencio.
 - Nada bloqueado se inventa: se parkea. Cero cuentas falsas, cero datos fabricados.
 - La ruta `staged` nunca toca `main`. La ruta `prod` nunca mergea con checks en rojo sin OK.
@@ -182,4 +212,5 @@ Un solo handoff al cerrar:
 - No decide entre opciones estratégicas: eso es `council`.
 - No limpia texto: eso es `anti-slop`.
 - No mergea en ruta `staged`, ni sube un diff grande solo en ruta `prod`: baja a `pr`.
+- No corre varios specs en paralelo por su cuenta: eso es `sprint`, que lanza un `construir` por frente.
 - No corre para un fix trivial de una línea. Ahí es más rápido a mano.
