@@ -29,6 +29,10 @@ Por cada capacidad que la fuente promete, uno de estos tres:
 
 El veredicto del medio es el que más rinde y el que más se saltea. "Ya lo tengo" es la respuesta cómoda que corta el análisis antes de tiempo: si la fuente cubre lo mismo que vos, todavía falta preguntar **cómo** lo cubre.
 
+**"Ya lo tengo" mide cobertura, no calidad.** Que exista algo tuyo en ese terreno no dice que sea tan bueno. Decí si lo tuyo es mejor, igual o peor, y con qué lo comparaste. Si leyendo no se puede saber, el veredicto es **«se prueba»**, no «ya lo tengo»: se corre lo de afuera y lo tuyo sobre un caso real tuyo y decide el resultado. Ejemplo inventado: tenés un generador de landings y llega otro con otro enfoque. Decir "ya lo tengo" porque los dos hacen landings es juzgar por el rubro. Probalos los dos sobre la misma página.
+
+**Una prueba de skill le da el problema, no el esqueleto.** Si el brief fija todo lo que el skill sabe cambiar (estructura, textos, formulario), el resultado solo muestra la piel y no podés comparar nada. Dale el objetivo y los datos, y dejá que decida el resto.
+
 ## El gate de "me sirve"
 Sin criterio, todo sirve, y un brain con cien skills que no usás es peor que uno con diez que sí. Para entrar, tiene que cumplir **las dos**:
 
@@ -51,6 +55,14 @@ Abrir lo que te pasaron **entero**, no el título ni el primer párrafo:
 - Captura o screenshot: leer lo que se ve, y marcar explícitamente lo que quedó cortado.
 
 Si la fuente no se puede abrir, decilo y frená. **Un veredicto sobre algo que no leíste no vale**, y es la forma más rápida de meterle basura al brain.
+
+**Si la fuente trae algo para instalar** (un skill, scripts, un repo de skills, la carpeta de un amigo) es código ajeno. Antes de juzgar si sirve, se juzga si es seguro:
+1. Bajalo a un directorio temporal, aparte de tu brain. **No corras ningún script de la fuente ni su instalador**: se lee el código antes, nunca se ejecuta a ciegas.
+2. Si tenés un escáner de skills a mano, pasalo en modo local, de modo que el contenido no salga de tu máquina.
+3. Leelo con cinco preguntas: ¿hace solo lo que promete? ¿lee tokens, tu configuración, la memoria o credenciales? ¿manda algo afuera, y a dónde? ¿crea tareas programadas, hooks o se reescribe solo? ¿sus frases-gatillo son tan amplias que le roban pedidos a otro skill?
+4. Veredicto de seguridad: **APRUEBA / CON CUIDADO / RECHAZA**. Una alerta grave sin explicar es RECHAZA, aunque el autor sea conocido.
+
+Si sale RECHAZA, la fuente no pasa al veredicto de utilidad: se descarta con el motivo escrito.
 
 ### Paso 2: Listar lo que la fuente promete [LAT]
 Sacar las capacidades concretas, una por línea. Capacidad es algo que **se hace**, no un tema. "Habla de memoria" no entra; "guarda un hecho durable y lo relee al arrancar" sí.
@@ -100,6 +112,8 @@ Abajo: el contenido exacto a escribir, por archivo, esperando OK. Y una línea d
 ## Señales de que lo hiciste bien (chequeo binario)
 - [ ] Leíste la fuente completa antes de opinar, y si no se podía abrir, frenaste en vez de adivinar.
 - [ ] Inventariaste lo tuyo **antes** de asignar veredictos, buscando por lo que hace cada cosa y no por el nombre.
+- [ ] Si la fuente traía algo para instalar, hay veredicto de seguridad escrito antes del de utilidad, y no se corrió nada ajeno.
+- [ ] Cada "ya lo tengo" dice si lo tuyo es mejor, igual o peor y con qué se comparó; si no se sabía, quedó en "se prueba".
 - [ ] Cada capacidad de la fuente tiene su veredicto, incluidas las que terminaron descartadas.
 - [ ] Los "Lo tengo, pero" traen un diff accionable: qué texto, qué archivo, qué sección.
 - [ ] Lo que entró como nuevo pasó las dos condiciones del gate, y podés nombrar el caso de uso concreto.
