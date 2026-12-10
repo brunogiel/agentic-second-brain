@@ -4,7 +4,8 @@ description: >
   Cierre del loop de `construir`: analiza el log de una corrida (`.construir/last_run.json` y
   `.construir/feedback.md`), identifica qué falló y qué regla faltó, y propone mejoras
   estructurales al skill. Solo propone, nunca edita. Las propuestas se acumulan en el `mejoras.md`
-  del skill, y cuando un mismo criterio falla tres veces se marca reincidente. Usalo con "hacé la
+  del skill, y cuando un mismo criterio falla tres veces se marca reincidente. Tiene además un
+  **modo prueba** para cualquier skill nuevo que está en período de prueba. Usalo con "hacé la
   retro de esta corrida", "qué salió mal en el último construir", "analizá el run", "qué le
   falta al ciclo", "retro". NO es `/brain-evalskill` (evalúa un skill contra su propio SKILL.md),
   ni `/brain-verify` (juzga un entregable).
@@ -15,7 +16,8 @@ description: >
 Worker. Retrospectiva de una corrida de `construir`: transforma fallo más contexto en propuestas
 concretas para mejorar el skill.
 
-No genera contenido nuevo y no modifica ningún `SKILL.md`. Solo escribe propuestas.
+No genera contenido nuevo y no modifica ningún `SKILL.md`. Solo escribe propuestas. **Única
+excepción:** el modo prueba (más abajo), que aplica lo obvio en un skill nuevo.
 
 ## Por qué existe
 
@@ -30,6 +32,7 @@ iteración cuando un patrón se repite tres veces.
 |---|---|---|
 | `corrida` | No | Qué corrida analizar. Default `latest` (`.construir/last_run.json`). Un número N = la línea N de `.construir/runs.jsonl` (desde 1). |
 | `target` | No | Qué skill recibe las propuestas. Default `construir`. |
+| `modo` | No | `normal` (default) o `prueba`: el cierre de una corrida de un skill nuevo, ver «Modo prueba». |
 
 ## Qué toca
 
@@ -118,12 +121,51 @@ Archivo actualizado: <path de mejoras.md>
 
 En modo subagente, solo un JSON con esos mismos campos, sin narrativa.
 
+## Modo prueba (para un skill en período de prueba)
+
+Todo skill nuevo nace **a prueba** (lo fija `/brain-newskill` al crearlo: `estado: prueba`,
+`prueba: 0/N`, y una sección `## Período de prueba`). Al cerrar cada corrida real, el propio skill
+invoca `retro` en este modo.
+
+**Parámetros:** `modo: prueba` y `target: <nombre del skill>`. La corrida es la conversación
+actual, o el log si la corrida fue de un proceso programado.
+
+1. **Contrastar** [LATENT]. Leé el `SKILL.md` del target y lo que pasó: qué pasos se siguieron,
+   cuáles fallaron o se saltearon, qué corrigió el usuario, qué contradice el documento. Mismos
+   pasos 3 y 4 de arriba (causa y capa dueña).
+2. **Clasificar cada hallazgo** [LATENT]:
+   - **Obvio:** no cambia nada que el usuario ve o eligió y tiene una sola respuesta correcta
+     (una ruta o un nombre rotos, un paso que la corrida probó que falla, un documento que
+     contradice al código). **Se aplica** en el `SKILL.md` o en el script del target, y se lista.
+   - **No obvio y simple:** cambia una salida, el alcance, el tono, un umbral o un paso, pero se
+     decide con un sí o un no. **Se le pregunta** al usuario al cierre de la sesión.
+   - **No obvio y complejo:** pide pensarlo, cruzarlo con otros skills o con datos que no están.
+     Va al `mejoras.md` del target, con el formato del paso 5.
+   - **En un proceso programado** no hay a quién preguntar: todo lo no obvio va a `mejoras.md`.
+3. **Sumar la corrida** [DET]. `prueba: N/M` del frontmatter del target sube en uno, y la sección
+   `## Período de prueba` suma una línea: fecha, qué se aplicó, qué se preguntó. Una prueba de
+   construcción del mismo día en que se creó el skill no cuenta como corrida.
+4. **¿Sale de prueba?** [DET]. Al llegar a `M/M`, si las dos últimas corridas no trajeron nada no
+   obvio, preguntale al usuario si lo aprueba (`estado: aprobado`). Si siguen apareciendo cosas,
+   sigue en prueba y se lo avisás.
+5. **Prueba fallida por falta de uso.** Si a los 30 días de nacer el skill no llegó a 3 corridas
+   reales, la prueba falla: no hay corrida que analizar, así que no la dispara este modo, la
+   levanta quien repase el estado de los skills. Cuando pasa, el skill sale de la tabla «Mis
+   skills» del `CLAUDE.md` raíz (deja de dispararse), su carpeta **queda** y el usuario decide si
+   se reintenta o se borra. Nada sale sin su visto bueno.
+
+**Excepción a «solo propone»:** en este modo, y solo para lo obvio, `retro` edita el skill target.
+Nunca toca otra capa (el `CLAUDE.md`, las preferencias del usuario, otros skills): eso siempre va
+como pregunta o a `mejoras.md`.
+
 ## Reglas
 
-- **Solo propone, nunca aplica.** Aplicar es del usuario, o de `/brain-newskill` en otro turno.
+- **Solo propone, nunca aplica**, salvo lo obvio en modo prueba. Aplicar es del usuario, o de
+  `/brain-newskill` en otro turno.
 - Una pasada por corrida: no analizar la misma dos veces.
 - Si el usuario dejó `feedback.md`, al menos una propuesta lo cita o lo explica; si no, el
   resumen dice `feedback considerado: no` y por qué.
+- En modo prueba, ninguna corrida de un skill a prueba termina sin sumar su línea y su `N/M`.
 - Ninguna corrida cierra con `retro: pendiente` en silencio: o corrió, o el cierre dice «retro:
   pendiente, porque <motivo>».
 
