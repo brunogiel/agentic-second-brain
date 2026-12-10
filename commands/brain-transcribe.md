@@ -20,13 +20,14 @@ Pagás CPU y tiempo, nada más.
 | Param | Default | Qué es |
 |---|---|---|
 | `AUDIO_PATH` | (requerido) | Path al archivo de audio |
-| `MODELO` | `base` | Cuál Whisper. Subir si el texto sale con muchos errores |
+| `MODELO` | `mlx-community/whisper-large-v3-turbo` (con `mlx-whisper`) en Apple Silicon; `base` de `openai-whisper` en el resto | Cuál Whisper. Ver "Qué modelo elegir" |
 | `IDIOMA` | `es` | Idioma del audio. Cambialo si claramente es otro |
 
 ## Flujo
 
-1. **[DET] Dependencias.** Chequear que estén `ffmpeg` y `openai-whisper`. Instalar solo lo
-   que falte, nunca a ciegas.
+1. **[DET] Dependencias.** Chequear que estén `ffmpeg` y el motor que corresponda
+   (`mlx-whisper` en Apple Silicon, `openai-whisper` en el resto). Instalar solo lo que
+   falte, nunca a ciegas.
 2. **[DET] Transcribir.** Correr Whisper con el modelo y el idioma sobre el archivo.
 3. **[LATENT] Limpiar el final.** Whisper alucina cuando el audio termina en silencio o
    música. Recortar lo que sobra (ver abajo). Este paso no es opcional.
@@ -46,7 +47,15 @@ Python o con el path completo.
 
 ## Cómo invocar
 
-Forma recomendada, porque no depende del PATH:
+En Apple Silicon, el default:
+
+```bash
+pip3 install --user mlx-whisper
+mlx_whisper "/ruta/al/audio.opus" --language es --model mlx-community/whisper-large-v3-turbo
+```
+
+En cualquier otra máquina, o para un audio cortísimo donde no vale cargar el modelo grande,
+`openai-whisper`. Forma recomendada, porque no depende del PATH:
 
 ```bash
 python3 -c "
@@ -68,8 +77,12 @@ print(r['text'])
 | `large` | 1.5 GB | Muy lento | Casi humana. Material que se publica |
 
 En una Mac M1 de 16 GB, `base` y `small` rinden bien. `medium` y `large` andan, pero tardan.
-Empezá siempre por `base` y subí solo si el texto sale mal: pasar de `base` a `medium`
-multiplica el tiempo por mucho y la mejora suele ser chica en audio limpio.
+En una Mac con Apple Silicon el default es otro: `mlx-whisper` con `whisper-large-v3-turbo`.
+Es un modelo grande destilado, así que tarda parecido a uno chico y rinde mucho mejor:
+en una medición genérica en un M1, un audio de una hora tardó unos 8 minutos, del orden de
+7 a 8 veces el tiempo real. Medilo en tu máquina antes de prometer tiempos. Si no tenés
+Apple Silicon, empezá por `base` y subí solo si el texto sale mal: pasar de `base` a
+`medium` multiplica el tiempo por mucho y la mejora suele ser chica en audio limpio.
 
 ## La limpieza del final, que es donde se nota
 
@@ -86,6 +99,13 @@ sabe dónde dejó de ser cierta.
 Notas de voz de mensajería, grabaciones de iPhone en `.m4a`, reuniones grabadas, y videos
 donde solo te importa lo que se dice: `.mp4` también funciona, Whisper le saca el audio solo.
 
+## Whisper no separa voces
+
+El texto sale corrido, sin saber quién habla. Avisalo en lo que entregues: una reunión de
+tres personas llega como un solo bloque. Si hace falta saber quién dijo qué, rotulalo
+**después**, con un modelo que lea el texto, y marcá el resultado como **«etiquetas
+inferidas»**: son una suposición sobre el contenido, no algo que el audio probó.
+
 ## Si además querés un resumen
 
 Transcribí primero y resumí después, en dos pasos. Para el resumen no hace falta un modelo
@@ -98,13 +118,14 @@ chico o local.
 - La alucinación de cierre está recortada del archivo entregado, no solo mencionada.
 - Cero llamadas a APIs de nube durante la transcripción.
 
+- Si el audio no separa voces, la salida lo dice.
+
 ## Si te queda chico
 
-`mlx-whisper` es la versión optimizada para Apple Silicon: mismo modelo, mismo output, entre
-5 y 10 veces más rápido porque usa el Neural Engine. Para uso esporádico `openai-whisper`
-alcanza; si vas a transcribir seguido, vale la instalación.
+`openai-whisper` alcanza para uso esporádico. Si vas a transcribir seguido en Apple Silicon,
+`mlx-whisper` (el default de arriba) es la misma familia de modelos optimizada para ese chip,
+entre 5 y 10 veces más rápido. Para un audio corto, con el modelo `base` también va:
 
 ```bash
-pip3 install --user mlx-whisper
 mlx_whisper "/ruta/al/audio.opus" --language es --model mlx-community/whisper-base
 ```
