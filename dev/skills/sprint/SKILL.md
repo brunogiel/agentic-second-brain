@@ -280,6 +280,27 @@ Cada vez que el orquestador retoma:
 4. Reportá huérfanos: ramas o worktrees sin JSON, y JSON sin rama.
 5. Re-medí la compuerta para los frentes en espera.
 
+### El latido de 30 minutos
+
+Mientras haya frentes vivos, el orquestador deja corriendo un latido: un loop cada 30 minutos (un
+`/loop 30m` o un cron de la sesión). Sin latido, un frente callado solo se nota cuando el usuario
+escribe. En cada vuelta, para cada frente sin archivar y quieto hace 30 minutos o más:
+
+1. Mirá primero el estado de su sesión. Si está trabajando, no se le escribe.
+2. Si está quieto, le manda un mensaje corto: «¿Cómo venís? Decime en una línea: avanzando,
+   bloqueado (con qué), duda (cuál) o listo».
+3. Según la respuesta:
+   - **Avanzando:** nada.
+   - **Bloqueado o con duda:** si lo resuelve el orquestador, lo resuelve en ese turno. Si es del
+     usuario, se lo pide por su canal de decisiones.
+   - **Listo:** corre el paso de cierre de esta sección (verificar, archivar o accionar lo que
+     falte).
+4. Un frente que no contesta en **dos latidos seguidos** queda **sin señal** y se trata como en el
+   punto 3 de la vigilancia: avisar al usuario, sin relanzarlo solo.
+
+El latido se apaga solo cuando no queda ningún frente vivo. No reemplaza al aviso de cada frente
+al cerrar: lo cubre cuando el frente no avisa.
+
 ## Integrar y subir (rutas con integración: `batch` y `pr`)
 
 - **Un frente en `listo` se integra solo, al toque, en su propio PR.** Si otro frente está en
