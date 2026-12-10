@@ -11,7 +11,7 @@ Cómo sacar los patrones que delatan que un texto lo escribió un LLM. Aplica a 
 
 No reemplaza tu voz (la que vive en `2. Áreas/yo/mi-estilo.md`). Esto es la pasada de higiene que va después: primero escribís con tu voz, después le sacás lo que suena a máquina.
 
-Inspirado en guías públicas de anti-AI-slop. Acá quedan las 5 reglas que pasan el filtro de utilidad real, adaptadas a español rioplatense.
+Inspirado en guías públicas de anti-AI-slop. Acá quedan las reglas 1 a 5 en detalle (listas negras y ejemplos), adaptadas a español rioplatense. Las reglas 6 a 12, el grep mecánico, los tres tests de sustancia y el umbral del racimo viven en el skill `anti-slop`.
 
 ---
 
