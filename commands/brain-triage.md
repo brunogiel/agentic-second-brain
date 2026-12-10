@@ -35,6 +35,26 @@ La primera vez (o si solo tenés el mail), **ofrecé** sumar calendario y chat/t
    - **El resto** (mail/chat): FYI y ruido, agrupado, una línea cada uno.
 6. **[LAT]** Si algo pide respuesta, ofrecé redactarla (con el skill `redactar` si está). NO mandes, archivés ni cierres tickets sin OK.
 
+## Reglas de criterio (qué mira, cómo prioriza)
+
+Antes de que un candidato entre al brief:
+
+1. **Leé el estado del proyecto.** Si tenés un proyecto en pausa, no genera reclamos ni accionables. Un mail de ese proyecto es FYI, no un "hay que contestarle".
+2. **No afirmes lo que no leíste.** Un "gracias por tu compra" no prueba que pagaste, ni cuánto. Si un dato sale de un asunto o de un snippet, abrí el hilo o sacá el dato. Lo mismo con el objeto del accionable: si propone "sacar algo de una lista", confirmá que la lista existe; si propone crear una tarea, buscá antes si ya está.
+3. **Un hilo de persona tiene dos preguntas.** ¿El último mensaje es tuyo? Si sí, no espera nada de vos. Y si no lo es, ¿se resolvió por otro canal (una reunión posterior, un chat)? Cruzalo antes de armar la respuesta. Mirá además hacia atrás: un hilo que espera hace varios días no aparece en una ventana de 24 h, así que sumá los hilos de persona de la última semana cuyo último mensaje no es tuyo.
+4. **Lo crítico se verifica vos** (alertas de seguridad, plata, producción). Los lectores baratos (un subagente que resume) dan falsos positivos: lo que reportan se cruza con la fuente antes de usarlo.
+5. **Archivar solo lo que está en el inbox.** La búsqueda no filtra por bandeja: antes de proponer archivar, chequeá que el hilo tenga la etiqueta de inbox. Los newsletters que usás para otra cosa, no se proponen.
+6. **No re-propongas lo ya rechazado.** Si descartaste un accionable en los últimos 30 días, no vuelve salvo que haya un hecho nuevo, y entonces el brief lo dice.
+7. **Lo que ya lleva otra sesión o otra persona va al FYI**, no a un accionable: un PR abierto con dueño, un plan con su recordatorio.
+8. **Un adjunto de salud, de banco o legal se abre.** No va como "mandó un adjunto, no lo abrí".
+9. **Calendario: cruzá horarios, no solo la respuesta.** Dos invitaciones aceptadas pueden pisarse; avisalo. Una invitación "sin responder" puede estar aceptada en el calendario: leelo antes de proponer nada.
+10. **Paginá.** Si una fuente devuelve exactamente el tope de la página (50 hilos, 100 filas), hay más: seguí hasta el final antes de decir "no hay nada".
+
+**Tope: 5 accionables** en el brief. Lo urgente y lo que destraba a otro, primero. Lo que no entra va al FYI en una línea.
+
+## Qué no hace, ni con tu OK
+Pagar, entrar a portales con clave, borrar mails (solo archivar), escribir en el chat del trabajo en tu nombre, tocar registros de salud sin que lo hayas pedido explícito. Mandar un mail solo si lo pedís vos, con el texto a la vista. Los borradores se arman dentro del mismo hilo y quedan sin enviar.
+
 ## Cuándo NO usar
 - Sin ninguna fuente conectada: conectá al menos el mail primero.
 - Para actuar solo (mandar mails, archivar, cerrar tickets, responder en Slack): esto lee y propone, no ejecuta.
@@ -44,4 +64,5 @@ La primera vez (o si solo tenés el mail), **ofrecé** sumar calendario y chat/t
 - Los accionables son cross-fuente y de verdad importan (no una lista inflada por canal).
 - Si hay calendario, el reporte de citas está completo y marcaste lo que necesita prep.
 - Si hay brain, usaste tu referencia `2. Áreas/yo/triage.md` para priorizar y la dejaste actualizada (no re-preguntaste lo que ya sabía).
+- Ningún accionable afirma algo que no leíste en la fuente.
 - No tocaste nada (ni mandar, ni archivar, ni cerrar) sin OK.

@@ -1,5 +1,51 @@
 # Changelog
 
+## 3.9.0 (2026-12-09)
+
+**Escritura y piezas**
+
+- **`/brain-slop` pasa de 5 a 12 reglas**, con un grep mecánico de restos de copiar y pegar, tres
+  tests de sustancia y la regla del racimo. Un veredicto «limpio» muestra las 3 frases que más
+  cerca estuvieron del límite.
+- **`/brain-write` aprende de lo que corregís:** compara lo que entregó Claude con lo que mandaste
+  de verdad, y lo que borraste dos veces se propone como regla, siempre con tu OK.
+- **`/brain-deck` suma `reference-presentacion.md`:** cuándo alcanza con un mail, las preguntas de
+  audiencia, siete aperturas, seis cierres, gráficos y un ensayo opcional como Etapa 6.
+
+**Revisión y calidad**
+
+- **`/brain-verify` acepta un `spec`:** sus requisitos pasan a ser los criterios. Sin spec, el
+  veredicto avisa que los criterios los derivó Claude. Una opinión sin escenario de falla no mueve
+  el veredicto.
+- **`/brain-panel`:** lo que marcás como cerrado no se reabre, el orquestador chequea links,
+  fechas y comandos antes de la bajada, hay panel a ciegas y un ledger de qué se aplicó.
+- **`/brain-council` cierra con un ledger de aplicación**, para que ninguna recomendación se pierda.
+- **`/brain-evalskill` atribuye la capa** que originó el fallo, prefiere editar antes que agregar y
+  escala a gate recién a las 3 muestras.
+- **`/brain-audit` mide el peso de tu CLAUDE.md maestro** y compara tu sistema con la guía oficial
+  de Anthropic, con un script que baja solo esas páginas públicas.
+
+**Construir**
+
+- **`/brain-spec`:** cada dato del contexto lleva su rótulo (observado, afirmado, hipótesis), hay
+  una sección «Cómo lo probás vos», un HARD STOP distinto de un SUPUESTO, y en código un
+  «Contrato de entrega» que `construir` lee.
+- **`construir` (módulo dev) busca si la feature ya existe** antes de preguntar, y un hallazgo de seguridad
+  frena solo si nombra quién ataca, qué frontera cruza y qué obtiene.
+- **`sprint` (módulo dev) tiene latido:** cada 30 minutos le pregunta a cada frente quieto cómo viene.
+- **Skills a prueba:** `/brain-newskill` hace nacer cada skill nueva con un período de prueba de 3 a 5
+  corridas, y `retro` (módulo dev) lleva la cuenta y propone sacarla si no llega en 30 días.
+
+**Utilidades**
+
+- **`/brain-messirve` mira la seguridad primero** cuando lo que traés se instala, y «ya lo tengo» mide
+  cobertura, no calidad.
+- **`/brain-doc`:** registra los caminos descartados, cada tracker tiene un criterio de admisión y
+  el cierre muestra un árbol de lo que tocó.
+- **`/brain-transcribe`:** en Apple Silicon el default es mlx-whisper turbo, y avisa que Whisper no separa
+  voces.
+- **`/brain-triage`:** diez reglas de criterio y una lista de lo que nunca hace.
+
 ## 3.8.0 (2026-12-03)
 
 - **`/brain-lastcheck`: el último check antes de mandar.** Una pieza terminada (deck, reporte,

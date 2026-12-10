@@ -70,6 +70,10 @@ En cada corrida se eligen las **2-5** que tienen sentido para ESE artefacto, no 
 ### Paso 0: identificar el artefacto, la audiencia y el objetivo [LAT]
 Conseguir el texto: si lo pegó, usalo; si es un path/nombre, buscalo con `Glob`/`Read` (max ~30s); si es una referencia al vuelo ("el mail que acabás de escribir"), es el último artefacto de esta sesión. Si no lo podés ubicar con seguridad, NO adivines: pedí que lo peguen. Definir en una línea: qué es, para quién, qué tiene que lograr. Si esto está mal, contamina todo el panel.
 
+Si el artefacto lo escribiste vos (no te lo armó un agente), preguntá antes de seguir: **"¿hay algo que no quieras que toquen?"**. Lo que nombres entra en el prompt de cada reviewer como restricción explícita ("X es decisión del autor, no lo discutas; revisá el resto"). Se pregunta también en modo directo: es una línea, no rompe el "sin preguntar".
+
+Si el artefacto nació de un spec o de decisiones ya tomadas, juntá lo cerrado: el "fuera de alcance" del spec, lo que descartaste y lo que ya aprobaste. Entra en el prompt de cada reviewer como **"cerrado, no lo reabras"** y nunca vuelve como ítem de la bajada. Un panel que reabre lo ya decidido te hace pagar dos veces la misma discusión.
+
 ### Paso 1: proponer el panel [LAT] (solo en modo deliberado)
 Elegir las **2-5 lentes** que tienen sentido para ESTE artefacto (no las de siempre). Presentar compacto:
 - El artefacto + audiencia + objetivo como los entendiste (una línea cada uno, para que corrija si inferís mal).
@@ -79,14 +83,23 @@ Elegir las **2-5 lentes** que tienen sentido para ESTE artefacto (no las de siem
 
 En **modo directo**: saltear este paso, anunciar en una línea ("Tiro un panel de N: [lentes]") y pasar al paso 2.
 
+**Panel a ciegas.** Antes de salir al campo, cuando todavía no tenés evidencia propia, cada reviewer recibe el artefacto pelado: sin la hipótesis del autor y sin los descartes del spec. Si sabe lo que querías encontrar, lo encuentra. Conviene que lo corran lentes de oficio (el Editor, el Adversario, el Pragmático) y no voces laterales. Se puede combinar con las 2-5 lentes comunes. En ese caso la regla de "cerrado, no lo reabras" del paso 0 queda para la bajada: los reviewers no la ven, pero el orquestador filtra con ella lo que vuelve.
+
 ### Paso 2: spawnear los reviewers [FANOUT: 2 a 5 subagentes en paralelo]
 Spawnear todas las lentes a la vez (varios `Agent` calls en el MISMO mensaje = paralelo). Cada subagente recibe su identidad de lente, el artefacto completo, la audiencia + objetivo, y la instrucción de revisar SOLO desde su ángulo, citar el artefacto y dar cambios concretos. Modelo por lente vía el param `model` del Agent tool. Usar el template de abajo.
 
 ### Paso 3: evaluar los retornos [DET/LAT]
-Chequear cada retorno contra dos criterios de descarte: **(a)** no cita el artefacto, **(b)** no refleja su lente (serviría para cualquier texto, o invade otra lente). Si falla UNO: re-tirar UNA vez con un prompt más afilado (no en loop). Si falla los DOS o vuelve vago: descartarlo y anotarlo. **Piso:** si quedan menos de 2 reviewers válidos, frená y avisá ("el panel volvió flojo, ¿reformulo las lentes?"), no presentes un mapa pobre.
+Chequear cada retorno contra dos criterios de descarte: **(a)** no cita el artefacto, **(b)** no refleja su lente (serviría para cualquier texto, o invade otra lente). Si falla UNO: re-tirar UNA vez con un prompt más afilado (no en loop). Si falla los DOS o vuelve vago: descartarlo y anotarlo.
+
+**Por hallazgo, no solo por reviewer.** Un "flojo" sin escenario de falla (quién lo lee, qué hace o entiende mal, qué pasa después) es una **opinión**. En el mapa va rotulado "opinión" y por sí solo no genera ítem en la bajada. Un reviewer que vuelve con "sin hallazgos" y dice qué revisó es un resultado válido: no se re-tira ni se descarta, y el prompt nunca le pide un mínimo de hallazgos (si se lo pedís, los inventa).
+
+**Piso:** si quedan menos de 2 reviewers válidos, frená y avisá ("el panel volvió flojo, ¿reformulo las lentes?"), no presentes un mapa pobre.
+
+### Paso 3.5: verificar los hechos chequeables [DET]
+Si el artefacto afirma algo que se puede chequear (un link, una fecha, un precio, el nombre de un comando, un número), lo verificás vos, el orquestador, no una lente: abrí el link, corré el comando, confirmá el dato. Ninguna lente de ángulo lo hace, porque leen el texto y no lo abren. El resultado va como bloque propio en el mapa, rotulado **Verificación**, no como opinión de nadie. Si hay muchos datos duros, ese es el trabajo de la skill invitada `verificar`.
 
 ### Paso 4: presentar el mapa de ángulos [LAT]
-NO es un veredicto, es un mapa. Un bloque por reviewer (nombre de la lente + su lectura apretada, con las citas que trajo). Al final, dos líneas: **dónde coinciden** y **dónde se contradicen**.
+NO es un veredicto, es un mapa. Si el paso 3.5 encontró algo, abrí con el bloque **Verificación**. Después, un bloque por reviewer (nombre de la lente + su lectura apretada, con las citas que trajo). Al final, dos líneas: **dónde coinciden** y **dónde se contradicen**.
 **Guardrail de neutralidad, aplica al MAPA, no a la bajada** (lo que separa a Panel de un skill que decide). El mapa es foto cruda de lo que vieron los reviewers; la opinión sintetizada va recién en la bajada (paso 5):
 - Las coincidencias se reportan como cuenta cruda ("lo marcaron N de M lentes"), NO como peso ni como "esto hay que cambiarlo". Que tres coincidan es un dato, no un veredicto.
 - En el mapa, prohibido el lenguaje de recomendación: nada de "te recomiendo", "lo principal a cambiar es", "deberías". Si te sale sintetizar hacia una acción acá, frená: eso va en la bajada (paso 5), no en el mapa.
@@ -97,11 +110,15 @@ Después del mapa neutro, y separado con `---`, bajá la lectura accionable. Ac�
 - **Oportunidades** (2-4 bullets): qué se ABRE, no solo qué arreglar. Ángulos para aprovechar, lo que más de una lente dejó picando como upside.
 - **Pasos sugeridos** (2-4 bullets accionables): el next move concreto. Qué tocar primero, en qué orden, qué chequear antes de soltarlo. Verbos, no vibes.
 
+Cada ítem de la bajada (cada oportunidad y cada paso) lleva tres marcas cortas, para que lo puedas tomar o dejar sin releer el mapa: las lentes que lo marcaron ("lo marcaron 3 de 4: Destinatario, Riesgo, Editor"), si es un **dato** (un error que se puede comprobar: se corrige) o un **criterio** (una preferencia: se pregunta), y la contra si hubo ("el Estratega lo ve bien así"). Si la bajada tiene más de 4 ítems o querés marcarlos uno por uno, pasala por `/brain-decide`.
+
 Reglas: apoyate en lo que trajeron los reviewers (citá la lente: "el Destinatario y el de Riesgo coinciden en X → propondría Y"), no metas opinión que no salió del panel. Es sugerencia, no orden ("yo haría / yo arrancaría por", no "tenés que / hacé esto"). Si el panel volvió flojo o muy dividido, decilo en vez de inventar una propuesta firme: "el panel quedó partido entre A y B, no hay bajada limpia; depende de cuánto pese para vos [tradeoff]".
 
 ### Paso 6: devolver la pelota [DET] (SIEMPRE, los dos modos)
 Cerrar toda corrida devolviéndole la decisión al usuario. La bajada propone; este paso confirma que la decisión es suya. La firma del skill:
 > **Ahora vos:** la bajada es una lectura, no una orden. ¿Qué te resuena? ¿Qué vas a cambiar y qué vas a dejar igual aunque un reviewer lo marque?
+
+Cuando contestes, devolvé la lista corta: "Tomás: … · Dejás: … · Sin marcar: …". Lo que no marcaste no se toca. Y llená el ledger de aplicación del paso 7: sin ese registro, el punto más incómodo de la tanda es el que más fácil se pierde en silencio. Panel no reescribe el artefacto: si lo armó el asistente en esta sesión, ofrecé aplicar lo que tomaste (una pregunta); si es tuyo, lo cambiás vos.
 
 ### Paso 7: loguear la corrida [DET] (solo si hay brain escribible)
 El log es CONDICIONAL. Append a `skills/panel/runs/YYYY-MM-DD.json` SOLO si hay un brain escribible del usuario (la carpeta `skills/` del brain existe o se puede crear). Si NO hay brain escribible (día cero, sin brain), SALTÁ este paso y corré normal: nunca escribas en el `kit/brain/` del método (es read-only). Schema (crear `runs/` si falta):
@@ -120,9 +137,13 @@ El log es CONDICIONAL. Append a `skills/panel/runs/YYYY-MM-DD.json` SOLO si hay 
     "propuesta": "la síntesis en una línea",
     "oportunidades": ["...", "..."],
     "pasos_sugeridos": ["...", "..."]
-  }
+  },
+  "application_ledger": [
+    {"que_marco_el_panel": "...", "lo_tomo": null, "donde": null, "si_no_por_que": null}
+  ]
 }
 ```
+El `application_ledger` lleva una fila por ítem de la bajada y arranca con `lo_tomo: null`. Se llena con tu respuesta (paso 6), aunque llegue en otra sesión: `true` si lo tomaste (y `donde` dice qué archivo o párrafo cambió), `false` si lo dejaste (con el porqué en `si_no_por_que`), `null` si no marcaste.
 
 ## Skills invitadas (revisores que aplican una skill)
 
@@ -188,7 +209,10 @@ EL CAMBIO:
 - [ ] Cada reviewer citó el artefacto; los vagos se re-tiraron una vez y se descartaron si volvieron vagos. Si quedaron <2 válidos, se frenó y se avisó.
 - [ ] El MAPA quedó neutro: coincidencias como cuenta ("N de M lentes"), contradicciones explícitas, cero lenguaje de recomendación dentro del mapa.
 - [ ] Después del mapa (separado con `---`) hubo una bajada accionable con sus tres partes (propuesta + oportunidades + pasos), apoyada en lo que trajeron los reviewers y marcada como lectura para arrancar, no veredicto.
-- [ ] La corrida cerró devolviendo la pelota (paso 6), no dictando qué hacer.
+- [ ] Si el artefacto era tuyo, se preguntó "¿hay algo que no quieras que toquen?" y lo cerrado no volvió como ítem.
+- [ ] Los hallazgos sin escenario de falla quedaron rotulados "opinión" y no generaron ítem; "sin hallazgos" se aceptó sin re-tirar.
+- [ ] Los hechos chequeables (links, fechas, comandos) los verificó el orquestador y salieron como bloque propio.
+- [ ] La corrida cerró devolviendo la pelota (paso 6), no dictando qué hacer, y la respuesta llenó el `application_ledger`.
 - [ ] Si hay brain escribible, `skills/panel/runs/YYYY-MM-DD.json` tiene la corrida logueada con el schema completo (incluida la bajada); día cero (sin brain) el log se saltea y nunca se escribe en `kit/brain/`.
 
 ## Notas

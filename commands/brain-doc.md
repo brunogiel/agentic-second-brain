@@ -29,6 +29,8 @@ Cada item de la conversación va a su destino canónico según qué tipo de cosa
 | Doc compartido con un destino externo conectado | proponer dónde y confirmar antes de escribir |
 | Lo que no tiene dueño claro | proponer dónde y preguntar antes de escribir |
 
+⚠ **Un tracker no es un log de la conversación.** Si el proyecto tiene un tracker (una hoja de cambios, una minuta compartida), tiene su propio **criterio de admisión**: leelo antes de escribir. La partición es por tipo de cosa, no por importancia. Test para cada fila: *¿le sirve a alguien que dentro de tres meses intenta explicar por qué los números se movieron?* Si no, va al log del proyecto o a la memoria. Ejemplo inventado: una hoja de "cambios en campañas" acepta "se subió el presupuesto diario"; no acepta "descubrimos que el reporte tenía un filtro mal" (eso es un hallazgo, va al log). Escribir de más en un tracker lo degrada igual que no escribir.
+
 Si tu sistema tiene un destino externo conectado (un Notion compartido, una hoja de cálculo, un repo), proponelo y confirmá antes de escribir. Nunca se empuja algo afuera sin que lo veas.
 
 ## Flujo
@@ -47,8 +49,10 @@ Releer la charla **entera**, no solo lo último. Extraer candidatos, clasificado
 - **Cambio hecho:** se tocó algo real (un archivo, una config, un doc, un borrador).
 - **Hallazgo o diagnóstico:** cambió el entendimiento de algo; corrige un doc o una memoria previa.
 - **Cómo querés que trabaje:** una corrección o la confirmación de un approach.
+- **Camino descartado o trampa:** se probó algo y falló, con su porqué. Se escribe el **estado** ("la migración no empezó"), no la orden ("migrá"): una orden vieja anotada como pendiente se ejecuta sola dentro de un mes. Lo que ya vive en un PRD o en un commit se apunta por su ruta, no se copia.
 - **Contradicción:** algo que choca con lo que dice un doc o tu memoria.
-- **Idea suelta:** sirve más allá de este proyecto, o queda para después.
+- **Aprendizaje reusable:** sirve más allá de este proyecto.
+- **Idea suelta:** queda para después.
 - **Hilo abierto:** quedó pendiente (va al inbox).
 
 ### Paso 3: Rutear cada item [DET]
@@ -59,15 +63,30 @@ Mandar cada candidato a su destino canónico según el mapa de arriba. Antes de 
 - **Externo o compartido** (cualquier destino conectado fuera de tu brain): mostrar exactamente **qué** se va a escribir y **dónde**, y confirmar antes. Excepción: si ya lo pediste explícito en la conversación.
 - **Verificar** cada escritura releyendo la entrada afectada.
 
-### Paso 5: El manifiesto [DET]
-Cerrar con una tabla `item | destino | status`. Dejar marcado con claridad lo que quedó como **propuesta esperando tu OK**.
+### Paso 5: El manifiesto, en árbol [DET]
+Cerrar con un **árbol**, no con una tabla: el árbol ya es el mapa de dónde quedó cada cosa, y una tabla `item → destino` te obliga a reconstruirlo de cabeza. Tres bloques, en este orden, y solo los que tengan algo:
+1. **El árbol de tu brain**, podado: solo las carpetas que contienen algo tocado.
+2. **El árbol de tu memoria**, aparte si no vive dentro del brain.
+3. **Los sistemas de afuera** (un doc compartido, una hoja, un mail): lista plana, con el mismo esquema.
+
+Marcadores: 🆕 creado · ✏️ editado · ➡️ movido · ✅ hecho fuera del brain · 🗑️ borrado · **⏳ propuesto, esperando tu OK**. Al lado de cada archivo, una línea que diga **qué** quedó ahí (en un log, la entrada; en una hoja, la pestaña y la fila).
+
+Abajo del árbol, solo si aplica: lo que quedó esperando OK, y **lo que se decidió NO escribir y por qué**. Deja ver que el ruteo se pensó.
 
 ## Output esperado (el manifiesto)
-Una tabla de qué se documentó y dónde, con el estado de cada item:
+Un árbol de qué se documentó y dónde:
 
-| Item | Destino | Status |
-|---|---|---|
-| {la decisión / el cambio / el hallazgo} | {el archivo o lugar canónico} | escrito / actualizado / ya existía / **propuesto (espera OK)** |
+```
+mi-brain/
+└── 1. Proyectos/
+    └── tienda/
+        └── CLAUDE.md          ✏️  Log · 2 entradas: el cambio de proveedor y por qué se descartó el otro
+
+memoria/
+└── proyecto-tienda.md         🆕  el proveedor elegido, para no volver a discutirlo
+
+Hoja de cambios compartida     ⏳  fila nueva, esperando OK
+```
 
 Lo interno ya escrito y verificado; lo externo confirmado o presentado como propuesta. Cero duplicados.
 
@@ -83,4 +102,5 @@ Lo interno ya escrito y verificado; lo externo confirmado o presentado como prop
 - [ ] Lo interno se escribió directo y se verificó releyendo.
 - [ ] Lo externo o compartido nunca se escribió sin que lo vieras y dieras OK.
 - [ ] Lo que no tenía dueño claro se preguntó, no se forzó a un destino cualquiera.
-- [ ] Cerraste con el manifiesto `item | destino | status`, marcando lo que quedó esperando OK.
+- [ ] Cada fila de un tracker pasó su criterio de admisión; lo que no pasó fue al log o a la memoria.
+- [ ] Cerraste con el manifiesto en árbol, marcando lo que quedó esperando OK y lo que decidiste no escribir.

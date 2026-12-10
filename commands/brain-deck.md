@@ -17,6 +17,7 @@ Se arma por bloques, de la base para arriba: no empezás por el copy si todavía
 - **UN solo doc que crece.** Cada etapa appendea una sección H2 al mismo markdown (`{BASE}/{SLUG}/pieza.md`), no un archivo por etapa. Arriba el brief, abajo lo último.
 - **Profundidad por etapa.** Cada etapa corre en **skip / liviano / full**. Al arrancar proponés un perfil según medio + tamaño; el usuario lo ajusta antes de construir.
 - **Reuso, no reinvento.** La etapa Copy pasa por `redactar` (voz del usuario) + `anti-slop` (limpieza). La etapa Asset usa el skill de pptx (si lo tiene) o un generador tipo Gamma; en video, las herramientas de `video/`. No reescribís un revisor de estilo, un generador de slides ni el motor de video.
+- **Si `MEDIO` es `ppt` y la pieza se presenta en vivo, leé `reference-presentacion.md` antes de la Etapa 1.** Trae el gate de entrada, las preguntas de audiencia, los menús de aperturas y cierres, los momentos fuera de la slide, los gráficos y el ensayo. Vive al lado de este archivo (ubicalo igual que `reference-video.md`, abajo).
 - **Si `MEDIO` es `video`, leé `reference-video.md` antes de la Etapa 1.** Trae los gates, los formatos y la receta técnica del Asset. Vive al lado de este archivo, con las herramientas en `video/`. Las rutas son relativas a la carpeta de este SKILL.md, no a donde estés parado. Ubicala primero:
 
   ```bash
@@ -62,6 +63,8 @@ Reunir parámetros, proponer el perfil de profundidad, esperar OK. Crear `{BASE}
 - **Contexto:** dónde aterriza la pieza, realidades del canal (LinkedIn premia el hook en las 2 primeras líneas; un deck se proyecta y se lee a 3 metros).
 - **Objetivo + audiencia:** para qué es, a quién, qué querés que sienta/haga.
 - **Límites:** no-negociables (marca, legal, tono, qué NO decir).
+- **Gate (solo deck/ppt):** si lo que hay que pasar es pura información, una presentación sobra: alcanza un mail o un doc. Decilo antes de seguir.
+- **Audiencia (solo deck/ppt):** armala con las preguntas de `reference-presentacion.md` §1 (en *liviano*, tres). La que más pesa: **¿qué podrían objetar?** Cada objeción pasa a la Historia y se contesta dentro de un argumento.
 - **Formato (solo deck/ppt):** ¿es una presentación con alguien que la cuenta, o un documento que se lee solo? Con presenter, la slide lleva lo mínimo y el presenter dice el resto: la slide no es un karaoke. Si es documento, cada slide se tiene que entender sin nadie al lado.
 - **Solo video, los 3 gates** (`reference-video.md` §Antes de arrancar): (1) ¿quién lo publica y lo quiere? Si sale con una marca que no es tuya (un socio, una agencia, un cliente), su dueño ve una muestra chica antes de producir; sin su OK no se pasa de la Etapa 1. (2) Formato, del más humano al más IA: tu voz y pantallas reales, o animación con voz sintética. Elegilo según cuánto juzga oficio la audiencia. (3) Qué hace quien lo ve al terminar (abrir un link, escanear un QR, agendar).
 - **Piense / Sienta / Haga:** al terminar, ¿qué querés que la audiencia piense, sienta y haga? Una respuesta por cada uno. Es el filtro para decidir qué queda y qué sobra.
@@ -78,13 +81,16 @@ Un mini-storyboard: el input de Estructura, no una narrativa literaria. Cada blo
 
 **Patrón héroe/guía (decks de venta, propuestas, pitches):** la audiencia es el héroe; vos (tu empresa, producto o servicio) sos el guía, no el protagonista. El arco: el héroe tiene un problema → en el peor momento aparece el guía → le da un plan → lo llama a actuar → esa acción evita el fracaso → y termina en un éxito. Si la pieza busca vender o convencer, proponé este patrón como opción para los Bloques.
 
+**Solo deck/ppt, apertura y cierre:** elegí uno de cada menú de `reference-presentacion.md` §2. Nunca "hola, gracias por invitarme" ni el índice. En *liviano*, si no hay tiempo para la historia entera, el mínimo es trabajar estos dos: son lo que la audiencia recuerda.
+
 **Solo video:** al cerrar la Historia, pasá el storyboard por `panel` con 4 lentes (el destinatario, alguien de afuera, un editor, un fundador exigente con el producto). Ahí un "es un cronograma sin una idea que empuje" cuesta una línea; sobre el video ya renderizado cuesta una vuelta entera.
 
 *liviano* = mensaje central + por qué importa + bloques en bullets cortos. *full* = + el hilo conductor (la forma que hilvana todo: antes/después, problema→giro→solución, una anécdota que ancla) y 2 alternativas de orden para elegir cuál fluye mejor.
 
 **Etapa 3 · Estructura** `[LAT]` → appendea `## 3. Estructura`
 - **ppt/deck:** lista de slides por título, 1 idea por slide, arco apertura → tensión → resolución → cierre/CTA. **La cantidad de slides emerge del storyboard de Historia:** expandí cada bloque en tantas slides como ideas tenga, sin comprimir ni inflar. Proponé el número que sale y ajustalo con el usuario si no se siente bien. Referencia de ritmo: ~2 min por slide.
-  **Composición:** poco texto y letra grande (≥32 pt de referencia). La audiencia lee el título, después el subtítulo, y el resto probablemente se lo saltea si no está resaltado: jerarquizá en consecuencia. **El título es la conclusión, no el tema** ("Septiembre fue el mes con más ventas", no "Ventas de septiembre"); en un gráfico, el título dice qué muestra. Revelá de a poco, no adelantes todo en una slide. Ilustrá siempre que puedas (foto, ícono, mockup antes que texto puro). Evitá tablas si se puede simplificar de otra forma.
+  **Composición:** poco texto y letra grande (≥32 pt de referencia). La audiencia lee el título, después el subtítulo, y el resto probablemente se lo saltea si no está resaltado: jerarquizá en consecuencia. **El título es la conclusión, no el tema** ("Septiembre fue el mes con más ventas", no "Ventas de septiembre"); en un gráfico, el título dice qué muestra. Revelá de a poco, no adelantes todo en una slide. Ilustrá siempre que puedas (foto, ícono, mockup antes que texto puro). Evitá tablas si se puede simplificar de otra forma. **Regla de 3 segundos:** una slide se entiende en 3 segundos, como un cartel de ruta. Los gráficos siguen `reference-presentacion.md` §4 (un color para el dato que importa, el título es la observación, la variación ya calculada).
+  **Con presenter, al menos un momento fuera de la slide** (un objeto, un sketch, cambiar de voz, una slide negra) y algún golpe de humor o interacción cada tanto. Menú en `reference-presentacion.md` §3.
 - **post:** hook / cuerpo / CTA (marcar dónde corta el "ver más").
 - **video:** una tabla de escenas: `| n | narración | en pantalla | acción visual | fuente |`. La narración es tentativa; en pantalla van ≤4 palabras; cada acción visual se ancla a la palabra de la voz que la nombra; la fuente dice de dónde sale cada dato. Reglas: un elemento persiste entre escenas para que el video no sea una serie de diapositivas; cada escena cierra quieta; los ejemplos se anuncian como ejemplos ("Un ejemplo:"); un término, un significado en todo el video (dos palabras para lo mismo se leen como dos cosas). El cierre lleva el llamado a hacer (link o QR) y la voz lo dice. Ritmo: ~2,2 palabras por segundo de voz.
 - **carrusel:** tarjetas numeradas.
@@ -112,6 +118,9 @@ El entregable listo, 0 placeholders:
 - **carrusel:** texto + prompt de imagen por tarjeta. **landing:** prompt para el builder o el HTML, según dónde va a vivir.
 - Varios medios → repetir Asset por medio (misma Historia, distinto asset). Checkpoint final → pieza terminada.
 
+**Etapa 6 · Ensayo (opcional)** `[DET]`/`[LAT]` → appendea `## 6. Ensayo`
+Solo para lo que se presenta en vivo. Se ofrece al cerrar el Asset; no corre si el usuario no lo pide. Se graba un ensayo en voz alta, Whisper local lo transcribe, y vos comparás la transcripción contra la Estructura (tiempo por bloque, partes leídas de la slide, desvíos, muletillas) y devolvés una lista corta de cambios. Si tocan el copy, vuelven a la Etapa 4. Detalle en `reference-presentacion.md` §5.
+
 ## Guía de estado (en cada checkpoint)
 > **📍 Dónde estamos:** Etapa {N}/5: {nombre} ({profundidad})
 > **✅ Qué cerramos:** {1-2 bullets + quedó en `pieza.md` §{etapa}}
@@ -119,7 +128,7 @@ El entregable listo, 0 placeholders:
 > **🙋 Qué necesito de vos:** {la decisión que destraba, o "nada, decime dale y sigo"}
 
 ## Qué lee y escribe
-- **Lee:** lo que el usuario te pasa de la pieza; `2. Áreas/yo/mi-estilo.md` (vía `redactar`). En video, `reference-video.md`.
+- **Lee:** lo que el usuario te pasa de la pieza; `2. Áreas/yo/mi-estilo.md` (vía `redactar`). En deck en vivo, `reference-presentacion.md`; en video, `reference-video.md`.
 - **Escribe:** `{BASE}/{SLUG}/pieza.md` (crea + appendea, una H2 por etapa) y `{BASE}/{SLUG}/assets/` (los assets). `contexto/` solo con OK.
 - **Invoca (no reescribe):** `redactar` + `anti-slop` (Copy); `panel` (Historia de un video); el skill de pptx (Asset de deck); las herramientas de `video/` y un servicio de voz sintética (Asset de video).
 

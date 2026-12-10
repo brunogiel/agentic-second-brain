@@ -104,9 +104,15 @@ Mostrá el veredicto completo directo en el chat como markdown. NO generes un HT
 ### Blind spots que cazó el concilio
 ### La recomendación
 ### La única cosa para hacer primero
+### Ledger de aplicación
+
+| Recomendación | ¿Aplicada? | Dónde | Si no: por qué |
+|---|---|---|---|
 ```
 
 Escaneable, en bullets. La recomendación NO puede ser "depende": el chairman se juega una salida (puede traer su condición, pero elige).
+
+**El ledger cierra vacío, a propósito.** Una fila por acción concreta que salga de la recomendación: si es un solo paso, una fila; si el veredicto trae varios puntos accionables (típico cuando el concilio revisa un documento o un plan con partes), una fila por punto. La columna "¿Aplicada?" arranca en blanco: se completa después, a medida que cada punto se aplica o se descarta, nunca en el momento del concilio. "Dónde" lleva archivo y línea, nunca "ya está hecho". "Si no: por qué" obliga a decidir en vez de dejar el punto flotando. El council decide, así que este ledger es vinculante: lo que quede sin marcar semanas después es una recomendación que el concilio dio y nadie ejecutó, no una que se descartó con criterio. Un caso inventado que lo ilustra: un concilio da 10 recomendaciones sobre un plan de lanzamiento, se aplican 9, y la que queda afuera (reordenar el plan por etapas) era justo la que resolvía el problema que aparece dos semanas después. Nadie lo nota hasta releer el veredicto línea por línea contra el archivo final.
 
 ### Paso 6: guardar el transcript (opcional) [DET]
 
@@ -123,9 +129,14 @@ El log es CONDICIONAL. Haya transcript o no, append a `skills/council/runs/YYYY-
   "asesores": ["Contrarian", "Primeros Principios", "Expansivo", "Outsider", "Ejecutor"],
   "descartados": ["Asesor X: razón", "..."],
   "veredicto_chairman": "la recomendación, una línea",
-  "disidencias": ["asesor + su disidencia en una línea", "..."]
+  "disidencias": ["asesor + su disidencia en una línea", "..."],
+  "application_ledger": [
+    {"recomendacion": "...", "aplicada": null, "donde": null, "si_no_por_que": null}
+  ]
 }
 ```
+
+`application_ledger` arranca con `aplicada: null` en cada fila (pendiente). Es el registro persistente del ledger del paso 5: el chat es efímero y este JSON es lo que sobrevive para revisar más tarde si la recomendación se aplicó de verdad. Actualizá las filas cuando se aplique o se descarte cada punto, aunque sea en una sesión posterior: no hace falta reabrir el concilio, solo editar el archivo del día.
 
 ## Template de asesor (subagente)
 
@@ -201,8 +212,9 @@ Devolvé exacto este formato:
 - [ ] El peer review fue anónimo con mapeo de letras randomizado.
 - [ ] Se evaluó a los asesores antes del chairman: los genéricos o fuera de lente se re-tiraron una vez y se descartaron si volvieron vagos. Si quedaron <3 válidos, se frenó y se avisó.
 - [ ] El veredicto tiene las 5 secciones y una recomendación que NO es "depende": el chairman se jugó una salida.
+- [ ] El ledger de aplicación está presente (una fila por acción concreta) y cierra vacío, nunca premarcado en el momento del concilio.
 - [ ] No se generó HTML ni archivos de reporte; el veredicto vive en el chat.
-- [ ] Si hay brain escribible, `skills/council/runs/YYYY-MM-DD.json` tiene la corrida logueada con el schema completo; día cero (sin brain) el log se saltea y nunca se escribe en `kit/brain/`.
+- [ ] Si hay brain escribible, `skills/council/runs/YYYY-MM-DD.json` tiene la corrida logueada con el schema completo, `application_ledger` incluido; día cero (sin brain) el log se saltea y nunca se escribe en `kit/brain/`.
 
 ## Notas
 

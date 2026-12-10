@@ -27,7 +27,26 @@ Si pasaste la regla de 3, esas 3 veces *son* el material: pedile que traiga los 
 5. **[LAT]** Cómo se ve un buen resultado: qué devuelve + 2 o 3 señales de que salió bien.
 6. **[LAT] (eval-first, recomendado)** Antes de escribir las instrucciones, anotá 2-3 casos concretos de prueba con su resultado esperado ("si digo X, debería hacer Y"). Es la práctica #1 de la doctrina oficial de skills: te asegura que resolvés un problema real, no uno imaginario, y te deja con qué chequearlo después. Ofrecelo; si dice que no, seguí.
 7. **[DET]** Escribí el `SKILL.md` en `skills/<nombre>/SKILL.md` **de la carpeta del usuario** (carpeta a secas y a la vista; la abre y la edita). **Y anotalo en la tabla "Mis skills" del `CLAUDE.md` raíz con su frase gatillo — ese paso es lo que lo hace disparar:** el asistente lo encuentra por la tabla, no por la carpeta. Sin la fila, el archivo está pero no se activa. (Así anda igual en Code, Cowork y Codex.)
-8. **[LAT] (verificá el disparo)** Antes de darlo por hecho, preguntá *"¿cuándo usarías el skill `<nombre>`?"*. Si recita algo que no matchea las frases reales con las que lo vas a llamar, afiná la descripción — el problema de un skill que no dispara casi siempre vive ahí, no en los pasos.
+8. **[DET] (período de prueba)** Todo skill nuevo nace **a prueba**: nadie sabe todavía si anda hasta que corre de verdad. Poné en su frontmatter `estado: prueba` y `prueba: 0/N`, y agregá una sección `## Período de prueba` (ver más abajo). `N` se fija ahora:
+   - **3** si es un worker simple.
+   - **4** si tiene un script o lo usan otros skills o procesos programados.
+   - **5** si orquesta, o toca algo de afuera (mails, terceros, plata, producción).
+9. **[LAT] (verificá el disparo)** Antes de darlo por hecho, preguntá *"¿cuándo usarías el skill `<nombre>`?"*. Si recita algo que no matchea las frases reales con las que lo vas a llamar, afiná la descripción — el problema de un skill que no dispara casi siempre vive ahí, no en los pasos.
+
+## Período de prueba (lo que escribís en el skill nuevo)
+
+La sección `## Período de prueba` del skill nuevo lleva tres cosas:
+
+1. **El paso de cierre:** «al terminar cada corrida real, correr `retro` en modo prueba con `target: <este skill>`». Si el módulo `dev` no está instalado, hacelo a mano: contrastá la corrida con el `SKILL.md`, aplicá lo obvio, preguntá lo simple y anotá lo complejo.
+2. **Lo que falta probar:** los casos del paso 6 que todavía no corrieron de verdad.
+3. **Una línea por corrida:** fecha, qué se aplicó, qué se preguntó. Arranca vacía.
+
+Cómo se mueve:
+
+- **Qué cuenta como corrida:** un uso real del skill. Las pruebas del día en que lo armaste no cuentan.
+- **Cada corrida** sube el contador (`prueba: 1/N`, `2/N`…). Lo obvio se aplica solo, lo simple se le pregunta al usuario, lo complejo se anota para pensarlo después.
+- **Sale de prueba** al llegar a `N/N`, siempre que las dos últimas corridas no hayan traído nada no obvio, y con el OK del usuario: `estado: aprobado`. Si siguen apareciendo cosas, sigue a prueba.
+- **Si a los 30 días no llegó a 3 corridas**, la prueba falla por falta de uso: el skill no se usa, y un skill que no se usa estorba. Sale de la tabla «Mis skills» del `CLAUDE.md` raíz (deja de dispararse), la carpeta queda, y el usuario decide si lo reintenta o lo borra. Nada se saca sin su visto bueno.
 
 ## Checklist del skill que armás (lo que tiene que tener)
 Un skill bien hecho declara, como mínimo:
@@ -36,6 +55,7 @@ Un skill bien hecho declara, como mínimo:
 - [ ] **2-3 señales de éxito binarias** (verificables, no "parece que anduvo").
 - [ ] **Cuándo NO usar** (los bordes).
 - [ ] **Qué archivos lee y escribe.**
+- [ ] **`estado: prueba`, `prueba: 0/N` y su sección `## Período de prueba`.**
 
 ## Errores que le hacés esquivar (de reference, sección 5)
 - Clonar un skill cambiando un dato: parametrizá, que tome el dato como entrada.
@@ -46,8 +66,10 @@ Un skill bien hecho declara, como mínimo:
 ## Cuándo NO usar
 - Para algo que hiciste una sola vez (regla de 3).
 - Para una tarea de un proyecto puntual que no se repite (eso vive en el proyecto).
+- Para retocar un skill que ya está aprobado: eso no es crear, no vuelve a prueba.
 
 ## Señales de que lo hiciste bien
 - El skill se dispara solo con las frases reales del usuario.
 - Los pasos están marcados DET/LAT.
 - Tiene señales de éxito claras, no un "parece que anduvo".
+- Nace con `estado: prueba` y un `N` elegido a propósito, no por defecto.

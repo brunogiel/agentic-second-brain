@@ -68,7 +68,19 @@ Antes de entregar, sacá lo que suena a IA:
 Si el texto es largo (300+ palabras), ofrecé pasarlo por el skill `anti-slop` completo.
 
 ### Paso 6: El perfil aprende [LAT]
-Solo si hay brain escribible: si al escribir notaste un patrón que se repite en sus textos (siempre mete tal muletilla, siempre arranca igual), ofrecé sumarlo a `mi-estilo.md`. Así el perfil mejora con el uso en vez de ser una foto del primer día. Con OK, no por las tuyas. Y ajustá el vocabulario al destinatario, no al promedio (si le escribe a alguien que no maneja la jerga, bajala). En modo un solo tiro (día cero, sin brain) no hay archivo que actualizar: la mejora vive solo en este texto.
+Hay dos fuentes para mejorar el perfil, y la segunda pesa más que la primera.
+
+**6a. Patrones que se repiten en sus textos.** Si al escribir notaste que siempre mete tal muletilla o siempre arranca igual, ofrecé sumarlo a `mi-estilo.md`. Y ajustá el vocabulario al destinatario, no al promedio (si le escribe a alguien que no maneja la jerga, bajala).
+
+**6b. El diff entre lo que entregaste y lo que mandó de verdad.** Cuando el usuario te cuenta que mandó el texto, te lo pega, o lo encontrás enviado (un borrador que quedó en la carpeta de enviados, un mensaje que reenvía), compará las dos versiones antes de tocar el perfil. Registrá, en este orden de importancia:
+1. **Qué borró.** Es la señal más fuerte. Si borra lo mismo dos veces o más, es una decisión suya, no un olvido: va como regla, no como sugerencia.
+2. **Qué repuso después de que vos lo sacaras.** Si lo sacaste citando una fuente (su perfil, un documento), esa fuente está incompleta: no es un tema de estilo, corregí la fuente.
+3. **Qué reescribió y hacia dónde** (más corto, menos formal, más suyo).
+4. **Qué dejó intacto.** Sirve para saber qué NO tocar.
+
+El diff gana sobre lo que opine el revisor de estilo: es lo que el usuario decidió, no lo que un revisor supone. Si el diff trae un patrón que ninguna regla de `anti-slop` cubre, anotalo igual, en una línea.
+
+**Una propuesta por vez, con OK.** Mostrale el patrón con las dos frases (la tuya y la suya) y preguntá si lo suma al perfil. Nunca escribas en `mi-estilo.md` por las tuyas. Solo si hay brain escribible: en modo un solo tiro (día cero, sin brain) no hay archivo que actualizar y la mejora vive solo en este texto.
 
 ## Output esperado
 - El texto en la voz del usuario.
@@ -83,4 +95,5 @@ Solo si hay brain escribible: si al escribir notaste un patrón que se repite en
 - El texto suena a él, no a vos.
 - No inventaste datos que no te dio.
 - La primera vez con brain quedó su estilo guardado para no volver a preguntar.
+- Cuando hubo un diff entre lo entregado y lo enviado, el perfil aprendió de lo que el usuario borró, no de tu opinión.
 - En día cero no intentaste escribir en el `kit/brain/` read-only: escribiste el texto igual y ofreciste persistir la voz después.

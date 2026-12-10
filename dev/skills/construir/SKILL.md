@@ -46,9 +46,10 @@ los comandos: los cablea.**
 
 ## Frontera entre el spec y esto
 
-El spec queda **agnóstico de la ruta de entrega**: describe el feature (intención, tareas,
-criterios de aceptación, su propia verificación), no los pasos de entrega. Esos viven en el log
-de la corrida. El spec responde "¿está bien construido el feature?"; esto responde "¿lo construí,
+El spec queda **agnóstico de la ruta de entrega** en sus requisitos: describe el feature
+(intención, tareas, criterios de aceptación, su propia verificación), no los pasos de entrega. La
+ruta que el usuario eligió vive en **una sola sección** del spec, `Contrato de entrega`, y los
+pasos de cada entrega viven en el log de la corrida. El spec responde "¿está bien construido el feature?"; esto responde "¿lo construí,
 lo revisé y lo dejé donde pediste?". Si se mezclan, el artefacto del feature se ensucia con
 mecánica que cambia según la ruta.
 
@@ -69,6 +70,16 @@ mecánica que cambia según la ruta.
 El cambio suelto es el caso degenerado del plan con un solo frente. Mismo flujo.
 
 ## El arranque: UNA sola pregunta
+
+**Primero, ¿ya hay contrato?** Si el `objetivo` es un spec con sección `Contrato de entrega` (llegó
+desde `spec` con «empezar»), **no hay pregunta**: tomá ruta, verificación y revisión de ahí,
+declaralos en una línea y arrancá. En esa línea listá los `Rn` que entran con su estado (cerrado o
+abierto) leído del spec: ninguno se quita por lo que diga el prompt, y si el prompt parece
+contradecir al spec, manda el spec y se declara. Si el `objetivo` es una tarea suelta, sin plan y
+sin spec, y no es un fix chico, corré `spec` antes que nada: su sección 1 usa esta misma tabla y
+reemplaza esta pregunta. Esta pregunta queda para un plan ingerido y para lo que el contrato dejó
+sin decir. La tabla de abajo es la fuente de las opciones de esa sección 1: un cambio acá cambia
+las dos.
 
 Antes de tocar nada, y en **una sola llamada** a la herramienta de preguntas, no en prosa y nunca
 de a una:
@@ -98,7 +109,12 @@ duro.
 ## Flujo
 
 1. **Arranque** [LATENT]: parseá el objetivo. Si es un plan, armá los frentes, sus dependencias y
-   la base-ref. Hacé la pregunta única.
+   la base-ref. **Si el pedido es una feature, buscá en el código si ya existe** antes de preguntar
+   nada (un grep de los textos, las rutas, las acciones; a veces está construida y apagada detrás
+   de un interruptor de configuración). Si aparece, declaralo en la primera línea («ya existe
+   desde el PR tal, está en tal lado, apagada por tal flag») y reformulá el pedido con el usuario
+   como un problema de descubrimiento (dónde está, cómo se llama, cómo se accede) o de encenderla.
+   Queda en `hallazgo_previo` del log. Después, la pregunta única.
 2. **Setup** [DET]: si no estás en un worktree aislado, corré `/dev-branch`. Un worktree por frente.
 3. **Spec** [LATENT]: sacá el spec con requisitos numerados. **No pases al build sin ellos:** el
    review del paso 6 los recorre uno por uno. Si ingeriste un plan, este paso ya está hecho.
@@ -119,6 +135,11 @@ duro.
 6. **Review** [FANOUT]: code review en subagentes paralelos, **recorriendo los requisitos uno por
    uno**, y cada hallazgo nombra cuál falla. **Aplicá los patches.** Si algo pinta riesgoso,
    mandá un subagente dedicado a re-revisar ese punto.
+
+   **Cuándo un hallazgo de seguridad frena.** Es blocker duro solo si nombra **quién ataca, qué
+   frontera cruza y qué resultado concreto obtiene**. Una buena práctica que falta, o una defensa
+   extra cuando otra capa ya frena el ataque, es una nota de hardening: se anota en el log y no
+   frena la corrida. Un hallazgo que no puede completar esas tres cosas es una opinión.
 6b. **Aceptación** [LATENT]: `aceptar` sobre el preview que deja el paso 7 (`/dev-integrar`), antes
    de cualquier merge, solo en las rutas `pr`, `staged` y `batch`. En `prod` chico se salta y se
    declara. Los `bug` entran al loop de build con
@@ -148,7 +169,8 @@ duro.
    > confirmá el estado del PR y borrá el remoto a mano.
 
 10. **Log** [DET]: escribí el log de la corrida en `.construir/last_run.json` (y una línea en
-    `.construir/runs.jsonl`): objetivo, ruta, `variante` (`"sprint"` si lo lanzó sprint), frentes con `intentos`,
+    `.construir/runs.jsonl`): objetivo, ruta, `hallazgo_previo` (null si la feature no existía),
+    `variante` (`"sprint"` si lo lanzó sprint), frentes con `intentos`,
     `estrategias_probadas` y `medicion`,
     `preflight`, `auditoria_spec`, `aceptacion`, `escaladas` y `retro`. Los artefactos de proceso
     (`.construir/`: log, auditoría, feedback) no se commitean: agregalos a `.git/info/exclude`.
@@ -171,7 +193,8 @@ Decidí solo lo obvio, escalá lo difícil, y **avisá siempre qué invocaste**.
 | Limpieza post-merge | **disparás solo**, sin preguntar | lo ambiguo, consultás |
 
 **Blockers que te frenan aunque estés desatendido:** la verificación no pasa y no la podés
-arreglar, el review marca algo de seguridad, o hay checks en rojo al mergear. Los bloqueantes
+arreglar, el review marca un hallazgo de seguridad que cumple las tres condiciones del paso 6, o
+hay checks en rojo al mergear. Los bloqueantes
 *humanos* no te frenan si estás desatendido: se parkean.
 
 ## Qué verificar según el tipo
@@ -204,7 +227,9 @@ Un solo handoff al cerrar:
 - La ruta `staged` nunca toca `main`. La ruta `prod` nunca mergea con checks en rojo sin OK.
 - El handshake se resuelve en **una sola pregunta**, con la ruta recomendada marcada y leída del
   radio de impacto. Nunca preguntas de a una, nunca un default silencioso.
-- Cero chips por cosas que ya te dijeron en el prompt.
+- Cero chips por cosas que ya te dijeron en el prompt, y cero chips si el spec trae su contrato
+  de entrega.
+- Una feature que ya existía se avisa antes de construir, nunca después.
 - El handoff cierra con el menú numerado.
 
 ## Qué NO hace
