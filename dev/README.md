@@ -67,6 +67,18 @@ O `construir` una vez, que hace todo eso solo y te devuelve el link.
 Todos dejan sus artefactos de proceso en `.construir/` (log, auditoría, feedback, tablero del
 sprint). Es una carpeta que no se commitea: agregala a `.git/info/exclude`.
 
+## Un sprint, en dos imágenes
+
+Cómo funciona `sprint`: el orquestador abre un hilo por spec, cada hilo corre `construir` con sus
+propios agentes, y el estado de cada hilo llega al tablero y a vos.
+
+![Diagrama de un sprint: el orquestador abre un hilo por spec, cada hilo corre construir con sus agentes y escribe su estado, y el orquestador arma el tablero con esos estados](img/sprint-como-funciona.png)
+
+Un tablero a mitad de un sprint, con datos de ejemplo. El kit lo arma como `tablero.md`; esta es
+la misma información en una vista HTML, con los agentes de un hilo abierto.
+
+![Tablero de un sprint de ejemplo con 8 hilos: uno espera tu OK, uno bloqueado, cuatro en curso, uno listo para mergear y uno en producción](img/sprint-ejemplo.png)
+
 ## Las reglas
 
 Se **copian** al repo de destino, no se symlinkean, y se commitean. Cada repo pasa a ser dueño

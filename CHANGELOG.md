@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.1 (2026-12-14)
+
+- **`sprint` se explica en dos imágenes, en `dev/README.md`:** un diagrama del orquestador, los
+  hilos con sus agentes y el camino del estado de cada hilo hasta el tablero, y un tablero de
+  ejemplo a mitad de un sprint.
+
 ## 3.9.0 (2026-12-09)
 
 **Escritura y piezas**
