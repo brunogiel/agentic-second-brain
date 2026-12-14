@@ -2,9 +2,13 @@
 
 ## 3.9.1 (2026-12-14)
 
-- **`sprint` se explica en dos imágenes, en `dev/README.md`:** un diagrama del orquestador, los
-  hilos con sus agentes y el camino del estado de cada hilo hasta el tablero, y un tablero de
-  ejemplo a mitad de un sprint.
+- **`dev/README.md` arranca por el spec:** primero `/brain-spec`, después `construir` con una
+  tabla de qué pasa en cada paso y quién lo hace, después `sprint`, y al final los ocho comandos
+  para el que prefiere git a mano. Suma un glosario corto (worktree, frente, integration branch,
+  preview).
+- **`sprint` se explica en dos imágenes:** un diagrama con el spec como base, el orquestador, los
+  frentes con sus agentes y el camino del estado de cada frente hasta el tablero, y un tablero de
+  ejemplo donde cada fila muestra en qué paso del ciclo de `construir` está.
 
 ## 3.9.0 (2026-12-09)
 
