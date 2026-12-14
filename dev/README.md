@@ -45,18 +45,17 @@ sprint). Es una carpeta que no se commitea: agregala a `.git/info/exclude`.
 
 ## Varios cambios a la vez: `sprint`
 
-[`sprint`](skills/sprint/SKILL.md) es `construir` en paralelo. Toma varios specs aprobados y abre
-un **frente** por spec: una sesión con su worktree y su rama, que corre su propio `construir`.
-El orquestador no construye nada. Vigila los frentes, arma el tablero, integra lo terminado y te
-pide el OK para subir.
+[`sprint`](skills/sprint/SKILL.md) es `construir` en paralelo, y se corre con `/sprint`. Toma
+varios specs aprobados y abre un **frente** por spec: una sesión con su worktree y su rama, que
+corre su propio `construir`. El orquestador no construye nada. Vigila los frentes, arma el
+tablero, integra lo terminado y te pide el OK para subir.
 
-![Diagrama de un sprint: el spec arriba como base de todo, el orquestador abre un frente por spec, cada frente corre construir con sus agentes y escribe su estado, el orquestador arma el tablero con esos estados y lo terminado sigue por preview, aceptar, envío, limpieza y retro](img/sprint-como-funciona.png)
+Arriba, cómo funciona: el spec de cada frente como base, los agentes de cada frente, los últimos
+pasos y cómo llega el estado de cada frente al tablero. Abajo, el tablero de un sprint de ejemplo,
+con datos inventados y los mismos frentes. El kit lo arma como `tablero.md`; acá va la misma
+información en HTML.
 
-Así se ve un tablero a mitad de un sprint, con datos de ejemplo. El kit lo arma como
-`tablero.md`; acá va la misma información en HTML. Cada fila muestra en qué paso del ciclo está
-su frente, y la de «Agenda del día» tiene abiertos sus agentes.
-
-![Tablero de un sprint de ejemplo con 8 frentes, cada uno con su paso del ciclo de construir: uno espera tu conforme, uno bloqueado en preflight, uno escribiendo el spec, uno en auditoría, uno en build, uno en review, uno listo para subir y uno en producción](img/sprint-ejemplo.png)
+![Cómo funciona un sprint: el orquestador abre un frente por spec, cada frente corre construir con sus agentes y escribe su estado, el orquestador arma el tablero con esos estados e integra cada frente listo en un PR con preview, que sigue por aceptar, envío, limpieza y retro. Abajo, un tablero de ejemplo con los mismos frentes, cada uno en su paso del ciclo de construir](img/sprint.png)
 
 ## A mano: los ocho comandos
 
@@ -102,7 +101,7 @@ branch y sus 5 reglas, branch vs worktree, debugging y definition of done.
 | | Qué es |
 |---|---|
 | [`WORKFLOW.md`](WORKFLOW.md) | La doctrina de git y del integration branch |
-| [`commands/`](commands/) | Los ocho comandos, uno por paso del ciclo a mano |
+| [`commands/`](commands/) | Los ocho comandos del ciclo a mano, y `/sprint` |
 | [`skills/construir/`](skills/construir/SKILL.md) | El orquestador de un cambio: encadena todo el ciclo en una sola invocación |
 | [`skills/sprint/`](skills/sprint/SKILL.md) | Varios specs aprobados en paralelo: un frente por spec, tablero, integración y registro |
 | [`skills/auditar-spec/`](skills/auditar-spec/SKILL.md) | Un agente que no escribió el spec le busca agujeros antes del build |
