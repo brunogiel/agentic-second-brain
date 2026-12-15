@@ -50,12 +50,11 @@ varios specs aprobados y abre un **frente** por spec: una sesión con su worktre
 corre su propio `construir`. El orquestador no construye nada. Vigila los frentes, arma el
 tablero, integra lo terminado y te pide el OK para subir.
 
-Arriba, cómo funciona: el spec de cada frente como base, los agentes de cada frente, los últimos
-pasos y cómo llega el estado de cada frente al tablero. Abajo, el tablero de un sprint de ejemplo,
-con datos inventados y los mismos frentes. El kit lo arma como `tablero.md`; acá va la misma
-información en HTML.
+La imagen muestra cómo funciona: el spec de cada frente como base, los agentes de cada frente,
+los últimos pasos y cómo llega el estado de cada frente al tablero, que el kit arma como
+`tablero.md`.
 
-![Cómo funciona un sprint: el orquestador abre un frente por spec, cada frente corre construir con sus agentes y escribe su estado, el orquestador arma el tablero con esos estados e integra cada frente listo en un PR con preview, que sigue por aceptar, envío, limpieza y retro. Abajo, un tablero de ejemplo con los mismos frentes, cada uno en su paso del ciclo de construir](img/sprint.png)
+![Cómo funciona un sprint: el orquestador abre un frente por spec, cada frente corre construir con sus agentes y escribe su estado, el orquestador arma el tablero con esos estados e integra cada frente listo en un PR con preview, que sigue por aceptar, envío, limpieza y retro](img/sprint.png)
 
 ## A mano: los ocho comandos
 
