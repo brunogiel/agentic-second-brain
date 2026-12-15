@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.1 (2026-12-14)
+
+- **La imagen de `sprint` en `dev/README.md` es el diagrama de cómo funciona:** se lee de un
+  vistazo y pesa 213 KB.
+
 ## 3.10.0 (2026-12-14)
 
 - **`/sprint` funciona en el kit:** el módulo dev suma el comando. Lleva al skill `sprint` y le
