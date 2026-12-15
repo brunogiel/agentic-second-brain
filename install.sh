@@ -108,6 +108,7 @@ if [ "$MODULO_DEV" = "1" ]; then
   fetch "dev/skills/construir/SKILL.md" "dev/skills/construir/SKILL.md"
   for s in sprint auditar-spec preflight aceptar retro; do fetch "dev/skills/${s}/SKILL.md" "dev/skills/${s}/SKILL.md"; done
   for c in "${DEV_COMMANDS[@]}"; do fetch "dev/commands/${c}.md" "dev/commands/${c}.md"; done
+  fetch "dev/commands/sprint.md" "dev/commands/sprint.md"
 fi
 
 # NOTA: este script NO arma tu carpeta del brain. Eso lo hace el coach, charlando y
@@ -149,9 +150,15 @@ RETIRADOS=("brain-recap")
 for c in "${RETIRADOS[@]}"; do rm -f "${COMMANDS_DIR}/${c}.md"; done
 if [ "$MODULO_DEV" = "1" ]; then
   for c in "${DEV_COMMANDS[@]}"; do cp "${TMP}/dev/commands/${c}.md" "${COMMANDS_DIR}/${c}.md"; done
+  # /sprint va sin prefijo. Si ya tenés un /sprint propio, no se pisa: el del kit tiene una marca.
+  if [ -f "${COMMANDS_DIR}/sprint.md" ] && ! grep -q "agentic-second-brain:dev-sprint" "${COMMANDS_DIR}/sprint.md"; then
+    echo "  ! ya tenías un /sprint propio y no lo toqué. El del kit queda en ${COACH_DIR}/dev/commands/sprint.md"
+  else
+    cp "${TMP}/dev/commands/sprint.md" "${COMMANDS_DIR}/sprint.md"
+  fi
   mkdir -p "${COACH_DIR}/dev"
   cp -R "${TMP}/dev/." "${COACH_DIR}/dev/"
-  echo "  \u2713 modulo dev instalado (8 comandos /dev-* + construir + sprint, auditar-spec, preflight, aceptar y retro + reglas de codigo)"
+  echo "  ✓ modulo dev instalado (8 comandos /dev-* + /sprint + construir, sprint, auditar-spec, preflight, aceptar y retro + reglas de codigo)"
 fi     # /brain-<x>
 echo "  ✓ método instalado global (motor + kit de ${#SKILLS_USO[@]} skills) en ~/.claude/skills/"
 echo "  ✓ comandos instalados en ~/.claude/commands/ (toolkit /brain-* completo)"
