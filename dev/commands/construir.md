@@ -1,5 +1,5 @@
 ---
-description: Lleva un spec aprobado hasta donde elegiste: worktree, build, verificación, review con agentes y envío. Usalo con "construí este spec" o "empezar" después de /brain-spec. Para varios specs a la vez es `/sprint`.
+description: Lleva un spec aprobado hasta donde elegiste (worktree, build, verificación, review con agentes y envío). Usalo con "construí este spec" o "empezar" después de /brain-spec. Para varios specs a la vez es `/sprint`.
 ---
 
 Construí con el spec que te den ($ARGUMENTS: el path de un spec hecho con `/brain-spec`). Si no hay ninguno, preguntá cuál.
