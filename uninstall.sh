@@ -15,6 +15,9 @@ set -euo pipefail
 
 SKILLS_DIR="${HOME}/.claude/skills"
 COMMANDS_DIR="${HOME}/.claude/commands"
+# Comandos sin prefijo del módulo dev: pueden ser de la persona. Se sacan SOLO si traen la marca
+# agentic-second-brain:dev-<nombre>, la misma regla con la que el instalador decide no pisarlos.
+MARKED_COMMANDS=("sprint" "construir")
 # Incluye los nombres viejos de TODAS las generaciones (sabe-* y asb-*) además de los
 # nuevos (brain-*) para que una sola corrida limpie cualquier instalación previa.
 METHOD_SKILLS=("brain-coach" "coach" "sabe-coach" "agentic-second-brain-coach" "actualizar")   # migrar ya no es skill (es doc del coach); actualizar es Code-only
@@ -30,6 +33,13 @@ echo "Esto saca SOLO el método (instalado como app):"
 for s in "${METHOD_SKILLS[@]}"; do
   if [ -d "${SKILLS_DIR}/${s}" ]; then
     echo "  • ${SKILLS_DIR}/${s}"
+    present=$((present + 1))
+  fi
+done
+
+for c in "${MARKED_COMMANDS[@]}"; do
+  if [ -f "${COMMANDS_DIR}/${c}.md" ] && grep -q "agentic-second-brain:dev-${c}" "${COMMANDS_DIR}/${c}.md"; then
+    echo "  • ${COMMANDS_DIR}/${c}.md (el /${c} del kit)"
     present=$((present + 1))
   fi
 done
@@ -76,6 +86,13 @@ done
 # --- sacar los comandos slash del toolkit (Code: ~/.claude/commands/) ---
 for c in "${METHOD_COMMANDS[@]}"; do
   if [ -f "${COMMANDS_DIR}/${c}.md" ]; then
+    rm -f "${COMMANDS_DIR}/${c}.md"
+    echo "  ✓ saqué /${c}"
+  fi
+done
+# /sprint y /construir: solo si traen la marca del kit. Uno propio, sin marca, no se toca.
+for c in "${MARKED_COMMANDS[@]}"; do
+  if [ -f "${COMMANDS_DIR}/${c}.md" ] && grep -q "agentic-second-brain:dev-${c}" "${COMMANDS_DIR}/${c}.md"; then
     rm -f "${COMMANDS_DIR}/${c}.md"
     echo "  ✓ saqué /${c}"
   fi

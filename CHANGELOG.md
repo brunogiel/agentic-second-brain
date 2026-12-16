@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.10.2 (2026-12-16)
+
+- **`uninstall.sh` saca el `/sprint` del kit.** Solo lo borra si trae la marca del kit, la misma
+  regla con la que el instalador decide no pisarlo. Un `/sprint` tuyo, sin la marca, queda donde está.
+- **`/construir` en el módulo dev:** lleva el spec que armaste con `/brain-spec` hasta donde elegiste.
+  Antes, `construir` quedaba adentro de la carpeta del coach y una sesión nueva no sabía dónde
+  buscarlo. Ahora `/brain-spec` cierra con «corré `/construir` con el path del spec».
+  Igual que `/sprint`, va sin prefijo y con marca: el instalador no pisa un `/construir` tuyo y el
+  desinstalador solo saca el del kit.
+
 ## 3.10.1 (2026-12-14)
 
 - **La imagen de `sprint` en `dev/README.md` es el diagrama de cómo funciona:** se lee de un
