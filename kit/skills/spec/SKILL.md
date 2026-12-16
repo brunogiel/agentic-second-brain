@@ -131,7 +131,8 @@ trabajo termina fijando la vara con la que se lo juzga.
    abiertos y los `HARD STOP:` si hay.
    - `codigo`: mostrá el contrato de entrega en criollo («directo a producción, revisión con 3
      agentes») y cerrá con una línea: **«Decí *empezar* y arranca.»** Con «empezar», corré
-     `construir` con el path del spec: lee el contrato y no repite su pregunta de arranque.
+     `/construir` con el path del spec: lee el contrato y no repite su pregunta de arranque.
+     `/construir` viene con el módulo dev; si no está, avisá que se instala con `install.sh --dev`.
    - `entregable`: si hay un skill que va a verificar después, pasale este spec: ahí deja de derivar
      criterios propios y chequea contra tus `Rn`.
 

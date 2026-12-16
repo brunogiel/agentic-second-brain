@@ -18,7 +18,8 @@ después.
 
 ## Un cambio: `construir`
 
-`construir` lleva un spec aprobado hasta donde elegiste, en una sola invocación:
+`construir` lleva un spec aprobado hasta donde elegiste, en una sola invocación. Se corre con
+`/construir` y el path del spec:
 
 ```
 /brain-spec  →  auditar-spec  →  preflight  →  build ↔ verify  →  review
@@ -100,7 +101,7 @@ branch y sus 5 reglas, branch vs worktree, debugging y definition of done.
 | | Qué es |
 |---|---|
 | [`WORKFLOW.md`](WORKFLOW.md) | La doctrina de git y del integration branch |
-| [`commands/`](commands/) | Los ocho comandos del ciclo a mano, y `/sprint` |
+| [`commands/`](commands/) | Los ocho comandos del ciclo a mano, `/construir` y `/sprint` |
 | [`skills/construir/`](skills/construir/SKILL.md) | El orquestador de un cambio: encadena todo el ciclo en una sola invocación |
 | [`skills/sprint/`](skills/sprint/SKILL.md) | Varios specs aprobados en paralelo: un frente por spec, tablero, integración y registro |
 | [`skills/auditar-spec/`](skills/auditar-spec/SKILL.md) | Un agente que no escribió el spec le busca agujeros antes del build |
